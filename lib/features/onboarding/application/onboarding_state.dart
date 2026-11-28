@@ -1,0 +1,60 @@
+import 'package:meta/meta.dart';
+
+/// Everything the onboarding flow collects before the home screen exists.
+@immutable
+class OnboardingState {
+  const OnboardingState({
+    this.step = 0,
+    this.symptoms = const <String>{},
+    this.medications = const <String>{},
+    this.conditions = const <String>{},
+    this.email = '',
+    this.fullName = '',
+    this.dateOfBirth = '',
+    this.city = '',
+    this.countryCode = 'IN',
+  });
+
+  /// Current step number from [OnboardingSteps] (0 outside the eight steps).
+  final int step;
+
+  final Set<String> symptoms;
+  final Set<String> medications;
+  final Set<String> conditions;
+
+  final String email;
+  final String fullName;
+  final String dateOfBirth;
+  final String city;
+
+  /// ISO code of the country selected on the phone number screen.
+  final String countryCode;
+
+  bool get hasSymptoms => symptoms.isNotEmpty;
+  bool get hasMedications => medications.isNotEmpty;
+  bool get hasConditions => conditions.isNotEmpty;
+
+  OnboardingState copyWith({
+    int? step,
+    Set<String>? symptoms,
+    Set<String>? medications,
+    Set<String>? conditions,
+    String? email,
+    String? fullName,
+    String? dateOfBirth,
+    String? city,
+    String? countryCode,
+  }) {
+    return OnboardingState(
+      step: step ?? this.step,
+      symptoms: symptoms ?? this.symptoms,
+      medications: medications ?? this.medications,
+      conditions: conditions ?? this.conditions,
+      email: email ?? this.email,
+      fullName: fullName ?? this.fullName,
+      dateOfBirth: dateOfBirth ?? this.dateOfBirth,
+      city: city ?? this.city,
+      countryCode: countryCode ?? this.countryCode,
+    );
+  }
+}

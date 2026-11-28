@@ -1,0 +1,210 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+
+import 'package:matri/core/router/app_router.dart';
+import 'package:matri/core/router/app_routes.dart';
+import 'package:matri/core/theme/app_theme.dart';
+import 'package:matri/core/widgets/pop_scope.dart';
+import 'package:matri/features/onboarding/application/onboarding_notifier.dart';
+import 'package:matri/features/onboarding/application/onboarding_state.dart';
+import 'package:matri/features/onboarding/presentation/screens/about_you_screen.dart';
+import 'package:matri/features/onboarding/presentation/screens/get_started_screen.dart';
+import 'package:matri/features/onboarding/presentation/screens/mobile_number_screen.dart';
+import 'package:matri/features/onboarding/presentation/screens/otp_screen.dart';
+import 'package:matri/features/onboarding/presentation/screens/welcome_screen.dart';
+import 'package:matri/l10n/generated/app_localizations.dart';
+
+void main() {
+  late ProviderContainer container;
+  late GoRouter router;
+  late AppLocalizations l10n;
+
+  setUp(() {
+    container = ProviderContainer();
+    router = createAppRouter();
+    l10n = lookupAppLocalizations(const Locale('en'));
+  });
+
+  tearDown(() => container.dispose());
+
+  Widget buildApp() => UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp.router(
+          routerConfig: router,
+          theme: AppTheme.light,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+        ),
+      );
+
+  /// The welcome screen keeps its Figma size and scrolls on shorter viewports,
+  /// so run these flow tests at the design frame size (393x852).
+  Future<void> pumpApp(WidgetTester tester) async {
+    tester.view.physicalSize = const Size(393, 852);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(buildApp());
+    await tester.pumpAndSettle();
+  }
+
+  /// Sends the same `popRoute` notification the Android back button sends.
+  Future<void> systemBack(WidgetTester tester) async {
+    await tester.binding.defaultBinaryMessenger.handlePlatformMessage(
+      SystemChannels.navigation.name,
+      SystemChannels.navigation.codec.encodeMethodCall(
+        const MethodCall('popRoute'),
+      ),
+      (_) {},
+    );
+    await tester.pump();
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> reachMobileNumber(WidgetTester tester) async {
+    await tester.tap(find.text(l10n.turnOnNotification));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(l10n.continueLabel));
+    await tester.pumpAndSettle();
+    expect(find.byType(MobileNumberScreen), findsOneWidget);
+  }
+
+  Future<void> reachAboutYou(WidgetTester tester) async {
+    await reachMobileNumber(tester);
+    await tester.tap(find.text(l10n.verify));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(l10n.continueLabel));
+    await tester.pump(const Duration(milliseconds: 700));
+    await tester.pumpAndSettle();
+    expect(find.byType(AboutYouScreen), findsOneWidget);
+  }
+
+  testWidgets('system back between steps keeps selections and updates 6→7→8',
+      (WidgetTester tester) async {
+    await pumpApp(tester);
+    await reachAboutYou(tester);
+
+    await tester.tap(find.text(l10n.next));
+    await tester.pumpAndSettle();
+    expect(find.text('6/8'), findsOneWidget);
+    await tester.tap(find.text(l10n.symptomCramps));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text(l10n.continueLabel));
+    await tester.pumpAndSettle();
+    expect(find.text('7/8'), findsOneWidget);
+    await tester.tap(find.text(l10n.medicationEmergencyPills));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text(l10n.continueLabel));
+    await tester.pumpAndSettle();
+    expect(find.text('8/8'), findsOneWidget);
+    await tester.tap(find.text(l10n.conditionLowIron));
+    await tester.pumpAndSettle();
+
+    await systemBack(tester);
+    expect(find.text('7/8'), findsOneWidget);
+    OnboardingState state = container.read(onboardingProvider);
+    expect(state.step, 7);
+    expect(state.symptoms, <String>{'cramps'});
+    expect(state.medications, <String>{'emergencyPills'});
+    expect(state.conditions, <String>{'lowIron'});
+
+    await systemBack(tester);
+    expect(find.text('6/8'), findsOneWidget);
+    state = container.read(onboardingProvider);
+    expect(state.step, 6);
+    expect(state.symptoms, <String>{'cramps'});
+    expect(state.medications, <String>{'emergencyPills'});
+    expect(state.conditions, <String>{'lowIron'});
+
+    // The in-app arrow runs the same handler as system back.
+    await tester.tap(find.byIcon(Icons.arrow_back_ios_new));
+    await tester.pumpAndSettle();
+    expect(find.byType(AboutYouScreen), findsOneWidget);
+    expect(find.text('5/8'), findsOneWidget);
+    state = container.read(onboardingProvider);
+    expect(state.step, 5);
+    expect(state.symptoms, <String>{'cramps'});
+    expect(state.medications, <String>{'emergencyPills'});
+    expect(state.conditions, <String>{'lowIron'});
+  });
+
+  testWidgets('OTP system back returns to mobile number and clears the OTP',
+      (WidgetTester tester) async {
+    await pumpApp(tester);
+    await reachMobileNumber(tester);
+
+    await tester.enterText(find.byType(TextField), '987654321');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(l10n.verify));
+    await tester.pumpAndSettle();
+    expect(find.byType(OtpScreen), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), '12345');
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<EditableText>(find.byType(EditableText)).controller.text,
+      '12345',
+    );
+
+    await systemBack(tester);
+    expect(find.byType(MobileNumberScreen), findsOneWidget);
+    expect(
+      tester.widget<TextField>(find.byType(TextField)).controller!.text,
+      '987654321',
+    );
+    expect(container.read(onboardingProvider).step, 2);
+
+    await tester.tap(find.text(l10n.verify));
+    await tester.pumpAndSettle();
+    expect(find.byType(OtpScreen), findsOneWidget);
+    expect(
+      tester.widget<EditableText>(find.byType(EditableText)).controller.text,
+      isEmpty,
+    );
+
+    await systemBack(tester); // OTP -> mobile number
+    await systemBack(tester); // mobile number -> let's get you started
+    expect(find.byType(GetStartedScreen), findsOneWidget);
+    await systemBack(tester); // let's get you started -> welcome
+    expect(find.byType(WelcomeScreen), findsOneWidget);
+  });
+
+  testWidgets('About You system back cannot reach OTP or mobile number',
+      (WidgetTester tester) async {
+    await pumpApp(tester);
+    await reachAboutYou(tester);
+
+    await tester.enterText(find.byType(TextField).first, 'me@example.com');
+    await tester.pumpAndSettle();
+    expect(container.read(onboardingProvider).email, 'me@example.com');
+
+    await systemBack(tester);
+    expect(find.byType(OtpScreen), findsNothing);
+    expect(find.byType(MobileNumberScreen), findsNothing);
+    expect(
+      router.routerDelegate.currentConfiguration.uri.path,
+      AppRoutes.aboutYou,
+    );
+    expect(container.read(onboardingProvider).email, 'me@example.com');
+  });
+
+  testWidgets('Welcome system back is not intercepted',
+      (WidgetTester tester) async {
+    await pumpApp(tester);
+
+    expect(find.byType(WelcomeScreen), findsOneWidget);
+    expect(find.byType(PopScope, skipOffstage: false), findsNothing);
+
+    await systemBack(tester);
+    expect(find.byType(WelcomeScreen), findsOneWidget);
+    expect(
+      router.routerDelegate.currentConfiguration.uri.path,
+      AppRoutes.welcome,
+    );
+    expect(tester.takeException(), isNull);
+  });
+}

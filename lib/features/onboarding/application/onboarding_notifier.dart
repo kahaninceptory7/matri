@@ -1,0 +1,47 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'onboarding_state.dart';
+
+/// Single notifier for the whole onboarding flow: current step, the three
+/// multi-select answers and the About You fields.
+class OnboardingNotifier extends Notifier<OnboardingState> {
+  @override
+  OnboardingState build() => const OnboardingState();
+
+  void setStep(int step) {
+    if (state.step == step) return;
+    state = state.copyWith(step: step);
+  }
+
+  void toggleSymptom(String id) =>
+      state = state.copyWith(symptoms: _toggled(state.symptoms, id));
+
+  void toggleMedication(String id) =>
+      state = state.copyWith(medications: _toggled(state.medications, id));
+
+  void toggleCondition(String id) =>
+      state = state.copyWith(conditions: _toggled(state.conditions, id));
+
+  void setEmail(String value) => state = state.copyWith(email: value);
+
+  void setFullName(String value) => state = state.copyWith(fullName: value);
+
+  void setDateOfBirth(String value) =>
+      state = state.copyWith(dateOfBirth: value);
+
+  void setCity(String value) => state = state.copyWith(city: value);
+
+  void setCountryCode(String value) =>
+      state = state.copyWith(countryCode: value);
+
+  static Set<String> _toggled(Set<String> current, String id) {
+    final Set<String> next = Set<String>.of(current);
+    if (!next.remove(id)) next.add(id);
+    return next;
+  }
+}
+
+final NotifierProvider<OnboardingNotifier, OnboardingState> onboardingProvider =
+    NotifierProvider<OnboardingNotifier, OnboardingState>(
+  OnboardingNotifier.new,
+);

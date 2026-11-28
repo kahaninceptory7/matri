@@ -1,0 +1,95 @@
+{
+  "@@locale": "en",
+  "appTitle": "Matri",
+
+  "welcomeTitle": "Welcome To Matri",
+  "welcomeTagline": "Matri helps you ease period pain and\nfeel better with personalized care.",
+  "turnOnNotification": "Turn on notification",
+  "anotherTime": "Another Time",
+
+  "letsGetStartedTitle": "Let’s get you started",
+  "letsGetStartedSubtitle": "Login or create an account to get started.",
+
+  "mobileTitle": "Enter your mobile number",
+  "mobileSubtitle": "We will send you a confirmation code",
+  "mobileNumberLabel": "Mobile number",
+  "countryPickerTitle": "Select country",
+  "countryPickerSearchHint": "Search country",
+  "verify": "Verify",
+
+  "otpTitle": "Enter OTP Verification",
+  "otpSubtitle": "We are automatically detecting sms has sent to your mobile number {maskedNumber}",
+  "@otpSubtitle": {
+    "placeholders": {
+      "maskedNumber": {
+        "type": "String"
+      }
+    }
+  },
+  "otpDigitLabel": "OTP digit {index} of {total}",
+  "@otpDigitLabel": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "resendPrompt": "Don’t recieve the OTP? ",
+  "resendAction": "Resend",
+
+  "aboutYouTitle": "About You",
+  "aboutYouSubtitle": "Let’s get to know you better.",
+  "emailAddress": "Email Address",
+  "emailHint": "Enter Email Address",
+  "fullName": "Full Name",
+  "fullNameHint": "Enter Your Name",
+  "dateOfBirth": "Date of Birth",
+  "dateOfBirthHint": "DD/MM/YYYY",
+  "location": "Location",
+  "cityHint": "Select your city",
+  "cityPickerTitle": "Select your city",
+  "next": "Next",
+
+  "symptomsTitle": "What Symptoms do you usually experience in period ?",
+  "symptomCramps": "Cramps",
+  "symptomBackPain": "Back pain",
+  "symptomMoodSwings": "Mood swings",
+  "symptomBloating": "Bloating",
+  "symptomFatigue": "Fatigue",
+
+  "medicationsTitle": "Have you used any medications or contraceptives that may affect your period?",
+  "medicationEmergencyPills": "Emergency Pills",
+  "medicationPcosMedication": "PCOS Medication",
+  "medicationFertilityMedicines": "Fertility Medicines",
+  "medicationCopperT": "Copper-T / IUD",
+  "medicationPeriodDelayPills": "Period Delay Pills",
+
+  "conditionsTitle": "Do you currently have ,or have you previously been diagnosed with , any of these health conditions?",
+  "conditionLowIron": "Low Iron Levels (Anaemia)",
+  "conditionPcos": "PCOS / PCOD",
+  "conditionDiabetes": "Diabetes / Insulin Resistance",
+  "conditionEndometriosis": "Endometriosis",
+  "conditionAdenomyosis": "Adenomyosis",
+
+  "continueLabel": "Continue",
+  "backButtonLabel": "Back",
+  "progressLabel": "{step}/{total}",
+  "@progressLabel": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+
+  "termsPrefix": "By continuing you are agree with ",
+  "termsOfUse": "Terms Of Use",
+  "termsMiddle": " and ",
+  "privacyPolicy": "Privacy Policy"
+}
