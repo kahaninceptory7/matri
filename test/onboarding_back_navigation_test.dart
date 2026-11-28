@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-
 import 'package:matri/core/router/app_router.dart';
 import 'package:matri/core/router/app_routes.dart';
 import 'package:matri/core/theme/app_theme.dart';
 import 'package:matri/core/widgets/pop_scope.dart';
 import 'package:matri/features/onboarding/application/onboarding_notifier.dart';
 import 'package:matri/features/onboarding/application/onboarding_state.dart';
+import 'package:matri/features/onboarding/domain/onboarding_step.dart';
 import 'package:matri/features/onboarding/presentation/screens/about_you_screen.dart';
 import 'package:matri/features/onboarding/presentation/screens/get_started_screen.dart';
 import 'package:matri/features/onboarding/presentation/screens/mobile_number_screen.dart';
@@ -73,7 +73,11 @@ void main() {
 
   Future<void> reachAboutYou(WidgetTester tester) async {
     await reachMobileNumber(tester);
+    await tester.enterText(find.byType(TextField), '9876543210');
+    await tester.pumpAndSettle();
     await tester.tap(find.text(l10n.verify));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), '12345');
     await tester.pumpAndSettle();
     await tester.tap(find.text(l10n.continueLabel));
     await tester.pump(const Duration(milliseconds: 700));
@@ -137,7 +141,7 @@ void main() {
     await pumpApp(tester);
     await reachMobileNumber(tester);
 
-    await tester.enterText(find.byType(TextField), '987654321');
+    await tester.enterText(find.byType(TextField), '9876543210');
     await tester.pumpAndSettle();
     await tester.tap(find.text(l10n.verify));
     await tester.pumpAndSettle();
@@ -154,7 +158,7 @@ void main() {
     expect(find.byType(MobileNumberScreen), findsOneWidget);
     expect(
       tester.widget<TextField>(find.byType(TextField)).controller!.text,
-      '987654321',
+      '9876543210',
     );
     expect(container.read(onboardingProvider).step, 2);
 
@@ -173,7 +177,7 @@ void main() {
     expect(find.byType(WelcomeScreen), findsOneWidget);
   });
 
-  testWidgets('About You system back cannot reach OTP or mobile number',
+  testWidgets('About You system back returns to verification and keeps data',
       (WidgetTester tester) async {
     await pumpApp(tester);
     await reachAboutYou(tester);
@@ -183,12 +187,12 @@ void main() {
     expect(container.read(onboardingProvider).email, 'me@example.com');
 
     await systemBack(tester);
-    expect(find.byType(OtpScreen), findsNothing);
-    expect(find.byType(MobileNumberScreen), findsNothing);
-    expect(
-      router.routerDelegate.currentConfiguration.uri.path,
-      AppRoutes.aboutYou,
-    );
+    expect(find.byType(OtpScreen), findsOneWidget);
+    expect(container.read(onboardingProvider).step, OnboardingSteps.otp);
+    expect(container.read(onboardingProvider).email, 'me@example.com');
+
+    await systemBack(tester);
+    expect(find.byType(MobileNumberScreen), findsOneWidget);
     expect(container.read(onboardingProvider).email, 'me@example.com');
   });
 
@@ -205,6 +209,23 @@ void main() {
       router.routerDelegate.currentConfiguration.uri.path,
       AppRoutes.welcome,
     );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('system back walks the flow back to Welcome without exiting',
+      (WidgetTester tester) async {
+    await pumpApp(tester);
+    await reachAboutYou(tester);
+
+    for (final Type screen in <Type>[
+      OtpScreen,
+      MobileNumberScreen,
+      GetStartedScreen,
+      WelcomeScreen,
+    ]) {
+      await systemBack(tester);
+      expect(find.byType(screen), findsOneWidget);
+    }
     expect(tester.takeException(), isNull);
   });
 }

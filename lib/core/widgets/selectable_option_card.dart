@@ -48,19 +48,28 @@ class SelectableOptionCard extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 child: Row(
                   children: [
-                    ClipOval(
-                      child: SizedBox(
-                        width: 45,
-                        height: 45,
-                        child: Transform.scale(
-                          // Trims the anti-aliased rim of the exported disc.
-                          scale: 1.08,
-                          child: Image.asset(
-                            iconAsset,
-                            fit: BoxFit.cover,
-                            filterQuality: FilterQuality.medium,
-                            excludeFromSemantics: true,
-                          ),
+                    // Figma draws the lavender disc and the icon as separate
+                    // layers. Keep the disc circular and centre the icon-only
+                    // asset inside it so every option aligns, regardless of
+                    // the artwork's own padding.
+                    Container(
+                      key: const Key('option-avatar'),
+                      width: 47,
+                      height: 47,
+                      clipBehavior: Clip.antiAlias,
+                      decoration: const BoxDecoration(
+                        color: AppColors.lavenderSurface,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Center(
+                        child: Image.asset(
+                          iconAsset,
+                          key: const Key('option-avatar-icon'),
+                          width: 45,
+                          height: 45,
+                          fit: BoxFit.contain,
+                          filterQuality: FilterQuality.medium,
+                          excludeFromSemantics: true,
                         ),
                       ),
                     ),

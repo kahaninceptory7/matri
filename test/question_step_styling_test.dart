@@ -1,0 +1,89 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:matri/core/theme/app_colors.dart';
+import 'package:matri/core/theme/app_theme.dart';
+import 'package:matri/core/widgets/selectable_option_card.dart';
+import 'package:matri/features/onboarding/presentation/screens/conditions_screen.dart';
+import 'package:matri/features/onboarding/presentation/screens/medications_screen.dart';
+import 'package:matri/features/onboarding/presentation/screens/symptoms_screen.dart';
+import 'package:matri/l10n/generated/app_localizations.dart';
+
+void main() {
+  final AppLocalizations l10n = lookupAppLocalizations(const Locale('en'));
+
+  final Map<String, ({Widget screen, String title})> screens =
+      <String, ({Widget screen, String title})>{
+    'symptoms': (
+      screen: const SymptomsScreen(),
+      title: l10n.symptomsTitle,
+    ),
+    'medications': (
+      screen: const MedicationsScreen(),
+      title: l10n.medicationsTitle,
+    ),
+    'conditions': (
+      screen: const ConditionsScreen(),
+      title: l10n.conditionsTitle,
+    ),
+  };
+
+  for (final MapEntry<String, ({Widget screen, String title})> entry
+      in screens.entries) {
+    testWidgets('${entry.key} title is 20px semibold', (WidgetTester tester) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            theme: AppTheme.light,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: entry.value.screen,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final Text title = tester.widget<Text>(find.text(entry.value.title));
+      expect(title.style?.fontSize, 20);
+      expect(title.style?.fontWeight, FontWeight.w600);
+    });
+  }
+
+  testWidgets('option icon is centred inside the lavender disc',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Center(
+            child: SelectableOptionCard(
+              label: 'Cramps',
+              iconAsset: 'assets/images/ic_symptom_cramps.png',
+              selected: false,
+              onTap: () {},
+            ),
+          ),
+        ),
+      ),
+    );
+    const Key avatarKey = Key('option-avatar');
+    const Key iconKey = Key('option-avatar-icon');
+
+    expect(tester.getSize(find.byKey(avatarKey)), const Size(47, 47));
+    expect(
+      tester.getCenter(find.byKey(iconKey)),
+      tester.getCenter(find.byKey(avatarKey)),
+    );
+
+    final Container avatar = tester.widget<Container>(find.byKey(avatarKey));
+    final BoxDecoration decoration = avatar.decoration! as BoxDecoration;
+    expect(decoration.color, AppColors.lavenderSurface);
+    expect(decoration.shape, BoxShape.circle);
+    expect(avatar.clipBehavior, Clip.antiAlias);
+
+    final Center centering = avatar.child! as Center;
+    final Image icon = centering.child! as Image;
+    expect(icon.width, 45);
+    expect(icon.height, 45);
+    expect(icon.fit, BoxFit.contain);
+  });
+}

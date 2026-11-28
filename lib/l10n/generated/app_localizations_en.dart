@@ -26,7 +26,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get letsGetStartedSubtitle => 'Login or create an account to get started.';
 
   @override
-  String get mobileTitle => 'Enter your mobile number';
+  String get mobileTitle => 'Enter Mobile Number';
 
   @override
   String get mobileSubtitle => 'We will send you a confirmation code';
@@ -47,9 +47,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get otpTitle => 'Enter OTP Verification';
 
   @override
-  String otpSubtitle(String maskedNumber) {
-    return 'We are automatically detecting sms has sent to your mobile number $maskedNumber';
+  String otpSubtitle(String phoneNumber) {
+    return 'We are automatically detecting sms has sent to your mobile number $phoneNumber';
   }
+
+  @override
+  String get autoFetchingOtp => 'Auto fetching OTP';
 
   @override
   String otpDigitLabel(int index, int total) {
@@ -57,7 +60,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get resendPrompt => 'Don’t recieve the OTP? ';
+  String get resendPrompt => 'Don’t receive the OTP? ';
 
   @override
   String get resendAction => 'Resend';
@@ -135,7 +138,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get medicationPeriodDelayPills => 'Period Delay Pills';
 
   @override
-  String get conditionsTitle => 'Do you currently have ,or have you previously been diagnosed with , any of these health conditions?';
+  String get conditionsTitle => 'Do you currently have, or have you previously been diagnosed with, any of these health conditions?';
 
   @override
   String get conditionLowIron => 'Low Iron Levels (Anaemia)';
@@ -164,7 +167,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get termsPrefix => 'By continuing you are agree with ';
+  String get termsPrefix => 'By continuing you are agreeing with\n';
 
   @override
   String get termsOfUse => 'Terms Of Use';

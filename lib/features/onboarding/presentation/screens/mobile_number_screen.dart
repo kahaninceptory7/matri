@@ -32,14 +32,9 @@ class _MobileNumberStyles {
   );
   static final TextStyle phone = AppTypography.phoneValue.copyWith(
     fontFamily: AppTypography.poppins,
+    fontSize: 16,
+    height: 20 / 16,
     color: AppColors.neutral900,
-  );
-  static final TextStyle termsPrefix = AppTypography.terms14.copyWith(
-    fontFamily: AppTypography.poppins,
-  );
-  static final TextStyle termsLink = AppTypography.termsLink14.copyWith(
-    fontFamily: AppTypography.poppins,
-    fontWeight: FontWeight.w600,
   );
 }
 
@@ -52,12 +47,36 @@ class MobileNumberScreen extends ConsumerStatefulWidget {
 }
 
 class _MobileNumberScreenState extends ConsumerState<MobileNumberScreen> {
+  static const int _requiredDigits = 10;
+
   final TextEditingController _controller = TextEditingController();
+  String _dialCode = '+91';
+
+  bool get _phoneComplete => _controller.text.length == _requiredDigits;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller.addListener(_onPhoneChanged);
+  }
 
   @override
   void dispose() {
+    _controller.removeListener(_onPhoneChanged);
     _controller.dispose();
     super.dispose();
+  }
+
+  void _onPhoneChanged() {
+    if (mounted) setState(() {});
+  }
+
+  void _verify() {
+    final OnboardingNotifier notifier = ref.read(onboardingProvider.notifier);
+    notifier
+      ..setPhoneNumber(_controller.text)
+      ..setCountryDialCode(_dialCode);
+    context.push(AppRoutes.otp);
   }
 
   @override
@@ -74,6 +93,7 @@ class _MobileNumberScreenState extends ConsumerState<MobileNumberScreen> {
         header: ProgressHeader(
           step: OnboardingSteps.mobileNumber,
           totalSteps: OnboardingSteps.total,
+          routePath: AppRoutes.mobileNumber,
           backSemanticsLabel: l10n.backButtonLabel,
           onBack: () => handleOnboardingBack(context, ref, didPop: false),
         ),
@@ -108,9 +128,11 @@ class _MobileNumberScreenState extends ConsumerState<MobileNumberScreen> {
               initialCountryCode: countryCode,
               onCountryChanged:
                   ref.read(onboardingProvider.notifier).setCountryCode,
+              onDialCodeChanged: (String value) => _dialCode = value,
               pickerTitle: l10n.countryPickerTitle,
               searchHint: l10n.countryPickerSearchHint,
               valueStyle: _MobileNumberStyles.phone,
+              maxDigits: _requiredDigits,
             ),
           ],
         ),
@@ -119,7 +141,7 @@ class _MobileNumberScreenState extends ConsumerState<MobileNumberScreen> {
           children: [
             PrimaryButton(
               label: l10n.verify,
-              onPressed: () => context.push(AppRoutes.otp),
+              onPressed: _phoneComplete ? _verify : null,
             ),
             const SizedBox(height: AppSpacing.xl5),
             TermsFooter(
@@ -129,8 +151,6 @@ class _MobileNumberScreenState extends ConsumerState<MobileNumberScreen> {
               privacyLabel: l10n.privacyPolicy,
               onTermsTap: () {},
               onPrivacyTap: () {},
-              prefixStyle: _MobileNumberStyles.termsPrefix,
-              linkStyle: _MobileNumberStyles.termsLink,
             ),
           ],
         ),
@@ -146,18 +166,22 @@ class _PhoneNumberField extends StatelessWidget {
     required this.semanticsLabel,
     required this.initialCountryCode,
     required this.onCountryChanged,
+    required this.onDialCodeChanged,
     required this.pickerTitle,
     required this.searchHint,
     required this.valueStyle,
+    required this.maxDigits,
   });
 
   final TextEditingController controller;
   final String semanticsLabel;
   final String initialCountryCode;
   final ValueChanged<String> onCountryChanged;
+  final ValueChanged<String> onDialCodeChanged;
   final String pickerTitle;
   final String searchHint;
   final TextStyle valueStyle;
+  final int maxDigits;
 
   @override
   Widget build(BuildContext context) {
@@ -174,13 +198,15 @@ class _PhoneNumberField extends StatelessWidget {
         keyboardType: TextInputType.phone,
         inputFormatters: [
           FilteringTextInputFormatter.digitsOnly,
-          LengthLimitingTextInputFormatter(9),
+          LengthLimitingTextInputFormatter(maxDigits),
         ],
         style: valueStyle,
         decoration: InputDecoration(
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.md,
-            vertical: AppSpacing.sm,
+          contentPadding: const EdgeInsets.only(
+            left: AppSpacing.md,
+            right: AppSpacing.md,
+            top: AppSpacing.xs,
+            bottom: AppSpacing.sm,
           ),
           prefixIcon: Padding(
             padding: const EdgeInsets.only(left: AppSpacing.lg),
@@ -193,6 +219,9 @@ class _PhoneNumberField extends StatelessWidget {
                   onChanged: (CountryCode country) {
                     if (country.code != null) {
                       onCountryChanged(country.code!);
+                    }
+                    if (country.dialCode != null) {
+                      onDialCodeChanged(country.dialCode!);
                     }
                   },
                   headerText: pickerTitle,

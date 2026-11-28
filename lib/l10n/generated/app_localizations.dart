@@ -136,7 +136,7 @@ abstract class AppLocalizations {
   /// No description provided for @mobileTitle.
   ///
   /// In en, this message translates to:
-  /// **'Enter your mobile number'**
+  /// **'Enter Mobile Number'**
   String get mobileTitle;
 
   /// No description provided for @mobileSubtitle.
@@ -178,8 +178,14 @@ abstract class AppLocalizations {
   /// No description provided for @otpSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'We are automatically detecting sms has sent to your mobile number {maskedNumber}'**
-  String otpSubtitle(String maskedNumber);
+  /// **'We are automatically detecting sms has sent to your mobile number {phoneNumber}'**
+  String otpSubtitle(String phoneNumber);
+
+  /// No description provided for @autoFetchingOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto fetching OTP'**
+  String get autoFetchingOtp;
 
   /// No description provided for @otpDigitLabel.
   ///
@@ -190,7 +196,7 @@ abstract class AppLocalizations {
   /// No description provided for @resendPrompt.
   ///
   /// In en, this message translates to:
-  /// **'Don’t recieve the OTP? '**
+  /// **'Don’t receive the OTP? '**
   String get resendPrompt;
 
   /// No description provided for @resendAction.
@@ -346,7 +352,7 @@ abstract class AppLocalizations {
   /// No description provided for @conditionsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Do you currently have ,or have you previously been diagnosed with , any of these health conditions?'**
+  /// **'Do you currently have, or have you previously been diagnosed with, any of these health conditions?'**
   String get conditionsTitle;
 
   /// No description provided for @conditionLowIron.
@@ -400,7 +406,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsPrefix.
   ///
   /// In en, this message translates to:
-  /// **'By continuing you are agree with '**
+  /// **'By continuing you are agreeing with\n'**
   String get termsPrefix;
 
   /// No description provided for @termsOfUse.

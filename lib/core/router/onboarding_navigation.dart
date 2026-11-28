@@ -59,6 +59,8 @@ int _stepAfterBack(String location) {
   switch (location) {
     case AppRoutes.otp:
       return OnboardingSteps.mobileNumber;
+    case AppRoutes.aboutYou:
+      return OnboardingSteps.otp;
     case AppRoutes.symptoms:
       return OnboardingSteps.aboutYou;
     case AppRoutes.medications:

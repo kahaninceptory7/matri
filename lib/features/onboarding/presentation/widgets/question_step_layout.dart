@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/router/app_routes.dart';
 import '../../../../core/router/onboarding_navigation.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
@@ -42,6 +43,7 @@ class QuestionStepLayout extends StatelessWidget {
         header: ProgressHeader(
           step: step,
           totalSteps: OnboardingSteps.total,
+          routePath: _routePath(step),
           backSemanticsLabel: l10n.backButtonLabel,
           onBack: onBack,
         ),
@@ -49,7 +51,7 @@ class QuestionStepLayout extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SizedBox(height: AppSpacing.md),
-            Text(title, style: AppTypography.heading24),
+            Text(title, style: AppTypography.questionTitle20),
             const SizedBox(height: AppSpacing.xxl),
             for (int i = 0; i < options.length; i++) ...[
               if (i > 0) const SizedBox(height: AppSpacing.optionGap),
@@ -70,3 +72,10 @@ class QuestionStepLayout extends StatelessWidget {
     );
   }
 }
+
+String _routePath(int step) => switch (step) {
+      OnboardingSteps.symptoms => AppRoutes.symptoms,
+      OnboardingSteps.medications => AppRoutes.medications,
+      OnboardingSteps.conditions => AppRoutes.conditions,
+      _ => AppRoutes.aboutYou,
+    };

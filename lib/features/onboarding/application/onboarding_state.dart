@@ -13,6 +13,9 @@ class OnboardingState {
     this.dateOfBirth = '',
     this.city = '',
     this.countryCode = 'IN',
+    this.countryDialCode = '+91',
+    this.phoneNumber = '',
+    this.otpAutoFetchShown = false,
   });
 
   /// Current step number from [OnboardingSteps] (0 outside the eight steps).
@@ -30,6 +33,16 @@ class OnboardingState {
   /// ISO code of the country selected on the phone number screen.
   final String countryCode;
 
+  /// Dial code and number entered on the phone number screen.
+  final String countryDialCode;
+  final String phoneNumber;
+
+  /// Whether the OTP auto-fetch countdown has already been shown once.
+  ///
+  /// Kept in the session state so leaving and returning to the OTP screen
+  /// does not restart the countdown without an explicit Resend.
+  final bool otpAutoFetchShown;
+
   bool get hasSymptoms => symptoms.isNotEmpty;
   bool get hasMedications => medications.isNotEmpty;
   bool get hasConditions => conditions.isNotEmpty;
@@ -44,6 +57,9 @@ class OnboardingState {
     String? dateOfBirth,
     String? city,
     String? countryCode,
+    String? countryDialCode,
+    String? phoneNumber,
+    bool? otpAutoFetchShown,
   }) {
     return OnboardingState(
       step: step ?? this.step,
@@ -55,6 +71,9 @@ class OnboardingState {
       dateOfBirth: dateOfBirth ?? this.dateOfBirth,
       city: city ?? this.city,
       countryCode: countryCode ?? this.countryCode,
+      countryDialCode: countryDialCode ?? this.countryDialCode,
+      phoneNumber: phoneNumber ?? this.phoneNumber,
+      otpAutoFetchShown: otpAutoFetchShown ?? this.otpAutoFetchShown,
     );
   }
 }

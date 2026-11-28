@@ -10,7 +10,7 @@
   "letsGetStartedTitle": "Let’s get you started",
   "letsGetStartedSubtitle": "Login or create an account to get started.",
 
-  "mobileTitle": "Enter your mobile number",
+  "mobileTitle": "Enter Mobile Number",
   "mobileSubtitle": "We will send you a confirmation code",
   "mobileNumberLabel": "Mobile number",
   "countryPickerTitle": "Select country",
@@ -18,14 +18,15 @@
   "verify": "Verify",
 
   "otpTitle": "Enter OTP Verification",
-  "otpSubtitle": "We are automatically detecting sms has sent to your mobile number {maskedNumber}",
+  "otpSubtitle": "We are automatically detecting sms has sent to your mobile number {phoneNumber}",
   "@otpSubtitle": {
     "placeholders": {
-      "maskedNumber": {
+      "phoneNumber": {
         "type": "String"
       }
     }
   },
+  "autoFetchingOtp": "Auto fetching OTP",
   "otpDigitLabel": "OTP digit {index} of {total}",
   "@otpDigitLabel": {
     "placeholders": {
@@ -37,7 +38,7 @@
       }
     }
   },
-  "resendPrompt": "Don’t recieve the OTP? ",
+  "resendPrompt": "Don’t receive the OTP? ",
   "resendAction": "Resend",
 
   "aboutYouTitle": "About You",
@@ -67,7 +68,7 @@
   "medicationCopperT": "Copper-T / IUD",
   "medicationPeriodDelayPills": "Period Delay Pills",
 
-  "conditionsTitle": "Do you currently have ,or have you previously been diagnosed with , any of these health conditions?",
+  "conditionsTitle": "Do you currently have, or have you previously been diagnosed with, any of these health conditions?",
   "conditionLowIron": "Low Iron Levels (Anaemia)",
   "conditionPcos": "PCOS / PCOD",
   "conditionDiabetes": "Diabetes / Insulin Resistance",
@@ -88,7 +89,7 @@
     }
   },
 
-  "termsPrefix": "By continuing you are agree with ",
+  "termsPrefix": "By continuing you are agreeing with\n",
   "termsOfUse": "Terms Of Use",
   "termsMiddle": " and ",
   "privacyPolicy": "Privacy Policy"

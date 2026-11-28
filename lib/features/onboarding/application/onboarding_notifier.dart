@@ -34,6 +34,17 @@ class OnboardingNotifier extends Notifier<OnboardingState> {
   void setCountryCode(String value) =>
       state = state.copyWith(countryCode: value);
 
+  void setCountryDialCode(String value) =>
+      state = state.copyWith(countryDialCode: value);
+
+  void setPhoneNumber(String value) =>
+      state = state.copyWith(phoneNumber: value);
+
+  /// Records that the OTP countdown has been shown at least once so it is not
+  /// restarted merely by navigating back to the OTP screen.
+  void markOtpAutoFetchShown() =>
+      state = state.copyWith(otpAutoFetchShown: true);
+
   static Set<String> _toggled(Set<String> current, String id) {
     final Set<String> next = Set<String>.of(current);
     if (!next.remove(id)) next.add(id);

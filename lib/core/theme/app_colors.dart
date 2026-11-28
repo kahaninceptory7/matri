@@ -35,8 +35,8 @@ abstract final class AppColors {
   static const Color lavender100 = Color(0xFFE9E1FD);
   static const Color lavender200 = Color(0xFFD3BCEC);
 
-  /// Option-card icon disc background.
-  static const Color lavenderSurface = Color(0xFFEFE4FB);
+  /// Option-card icon disc background (`#EADDF8` in the Figma question steps).
+  static const Color lavenderSurface = Color(0xFFEADDF8);
 
   /// Card border in the question screens.
   static const Color optionBorder = Color(0xFFDCC6F2);

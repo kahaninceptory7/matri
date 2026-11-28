@@ -30,6 +30,7 @@ class _AboutYouScreenState extends ConsumerState<AboutYouScreen> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _dobController = TextEditingController();
+  final TextEditingController _cityController = TextEditingController();
 
   @override
   void initState() {
@@ -38,6 +39,7 @@ class _AboutYouScreenState extends ConsumerState<AboutYouScreen> {
     _emailController.text = state.email;
     _nameController.text = state.fullName;
     _dobController.text = state.dateOfBirth;
+    _cityController.text = state.city;
   }
 
   @override
@@ -45,6 +47,7 @@ class _AboutYouScreenState extends ConsumerState<AboutYouScreen> {
     _emailController.dispose();
     _nameController.dispose();
     _dobController.dispose();
+    _cityController.dispose();
     super.dispose();
   }
 
@@ -69,15 +72,13 @@ class _AboutYouScreenState extends ConsumerState<AboutYouScreen> {
       builder: (BuildContext context) => _CitySheet(),
     );
     if (picked == null) return;
+    _cityController.text = picked;
     ref.read(onboardingProvider.notifier).setCity(picked);
   }
 
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
-    final String city = ref.watch(
-      onboardingProvider.select((state) => state.city),
-    );
 
     return OnboardingPopScope(
       child: OnboardingScaffold(
@@ -85,18 +86,21 @@ class _AboutYouScreenState extends ConsumerState<AboutYouScreen> {
         header: ProgressHeader(
           step: OnboardingSteps.aboutYou,
           totalSteps: OnboardingSteps.total,
+          routePath: AppRoutes.aboutYou,
           backSemanticsLabel: l10n.backButtonLabel,
           onBack: () => handleOnboardingBack(context, ref, didPop: false),
         ),
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(l10n.aboutYouTitle, style: AppTypography.heading24),
+            Text(
+              l10n.aboutYouTitle,
+              style: AppTypography.questionTitle20
+            ),
             const SizedBox(height: AppSpacing.xs),
-            Text(l10n.aboutYouSubtitle, style: AppTypography.fieldLabel20),
+            Text(l10n.aboutYouSubtitle, style: AppTypography.fieldLabel16),
             const SizedBox(height: AppSpacing.xl),
             LabeledTextField(
-              dense: true,
               label: l10n.emailAddress,
               hint: l10n.emailHint,
               semanticsLabel: l10n.emailAddress,
@@ -113,7 +117,6 @@ class _AboutYouScreenState extends ConsumerState<AboutYouScreen> {
             ),
             const SizedBox(height: AppSpacing.md),
             LabeledTextField(
-              accented: true,
               label: l10n.fullName,
               hint: l10n.fullNameHint,
               semanticsLabel: l10n.fullName,
@@ -123,7 +126,6 @@ class _AboutYouScreenState extends ConsumerState<AboutYouScreen> {
             ),
             const SizedBox(height: AppSpacing.md),
             LabeledTextField(
-              accented: true,
               label: l10n.dateOfBirth,
               hint: l10n.dateOfBirthHint,
               semanticsLabel: l10n.dateOfBirth,
@@ -137,33 +139,15 @@ class _AboutYouScreenState extends ConsumerState<AboutYouScreen> {
                 excludeFromSemantics: true,
               ),
             ),
-            const SizedBox(height: AppSpacing.sm),
-            Text(l10n.location, style: AppTypography.fieldLabel20),
-            const SizedBox(height: AppSpacing.sm),
-            Semantics(
-              button: true,
+            const SizedBox(height: AppSpacing.md),
+            LabeledTextField(
               label: l10n.location,
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: _pickCity,
-                child: Container(
-                  height: 50,
-                  width: double.infinity,
-                  padding: const EdgeInsets.symmetric(horizontal: 18),
-                  alignment: Alignment.centerLeft,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(5),
-                    border: Border.all(color: AppColors.black),
-                  ),
-                  child: Text(
-                    city.isEmpty ? l10n.cityHint : city,
-                    style: AppTypography.fieldValue20.copyWith(
-                      color:
-                          city.isEmpty ? AppColors.hint : AppColors.neutral950,
-                    ),
-                  ),
-                ),
-              ),
+              hint: l10n.cityHint,
+              semanticsLabel: l10n.location,
+              semanticsButton: true,
+              controller: _cityController,
+              readOnly: true,
+              onTap: _pickCity,
             ),
           ],
         ),
@@ -171,7 +155,7 @@ class _AboutYouScreenState extends ConsumerState<AboutYouScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             PrimaryButton(
-              label: l10n.next,
+              label: l10n.continueLabel,
               onPressed: () => context.push(AppRoutes.symptoms),
             ),
             const SizedBox(height: AppSpacing.xl4),

@@ -43,6 +43,14 @@ abstract final class AppTypography {
     color: AppColors.neutral950,
   );
 
+  /// Question-step headings (6/8, 7/8, 8/8) — 20 / 24 semibold in Figma.
+  static const TextStyle questionTitle20 = TextStyle(
+    fontSize: 20,
+    fontWeight: FontWeight.w600,
+    height: 24 / 20,
+    color: AppColors.black,
+  );
+
   /// Supporting copy under a step heading — 14 / 20 regular.
   static const TextStyle subtitle14 = TextStyle(
     fontSize: 14,

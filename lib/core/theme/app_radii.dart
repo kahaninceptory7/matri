@@ -14,6 +14,10 @@ abstract final class AppRadii {
   static const Radius lg = Radius.circular(12);
   static const BorderRadius lgAll = BorderRadius.all(lg);
 
+  /// 8px progress track — a full pill at that height.
+  static const Radius bar = Radius.circular(4);
+  static const BorderRadius barAll = BorderRadius.all(bar);
+
   /// Text button ("Another Time").
   static const Radius pill = Radius.circular(24);
   static const BorderRadius pillAll = BorderRadius.all(pill);

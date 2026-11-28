@@ -10,6 +10,7 @@ import 'package:matri/features/onboarding/presentation/screens/mobile_number_scr
 import 'package:matri/features/onboarding/presentation/screens/otp_screen.dart';
 import 'package:matri/features/onboarding/presentation/screens/symptoms_screen.dart';
 import 'package:matri/features/onboarding/presentation/screens/welcome_screen.dart';
+import 'package:matri/features/onboarding/presentation/widgets/intro_logo.dart';
 import 'package:matri/features/onboarding/presentation/widgets/welcome_illustration.dart';
 import 'package:matri/l10n/generated/app_localizations.dart';
 
@@ -49,7 +50,7 @@ void main() {
     });
   }
 
-  testWidgets('welcome illustration keeps its Figma size and position',
+  testWidgets('welcome keeps the centred illustration block and Figma size',
       (WidgetTester tester) async {
     tester.view.physicalSize = const Size(393, 852);
     tester.view.devicePixelRatio = 1.0;
@@ -73,7 +74,9 @@ void main() {
     );
     expect(
       tester.getTopLeft(find.byType(WelcomeIllustration)),
-      const Offset(58, 223),
+      const Offset(58, 155.5),
     );
+    expect(tester.getTopLeft(find.byType(IntroLogo)).dy, 24);
+    expect(tester.getSize(find.byType(IntroLogo)).height, 56);
   });
 }

@@ -83,7 +83,7 @@ class _OtpBoxRowState extends State<OtpBoxRow> {
                     child: TextField(
                       controller: widget.controller,
                       focusNode: _focusNode,
-                      autofocus: true,
+                      autofocus: false,
                       keyboardType: TextInputType.number,
                       maxLength: widget.length,
                       inputFormatters: [

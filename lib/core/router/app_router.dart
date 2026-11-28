@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/onboarding/presentation/screens/about_you_screen.dart';
@@ -9,6 +10,8 @@ import '../../features/onboarding/presentation/screens/otp_screen.dart';
 import '../../features/onboarding/presentation/screens/symptoms_screen.dart';
 import '../../features/onboarding/presentation/screens/welcome_screen.dart';
 import 'app_routes.dart';
+import 'app_slide_page.dart';
+import 'onboarding_route_observer.dart';
 
 /// One route per onboarding screen, in flow order.
 final GoRouter appRouter = createAppRouter();
@@ -16,38 +19,48 @@ final GoRouter appRouter = createAppRouter();
 /// A fresh router with the same routes, used by widget tests.
 GoRouter createAppRouter() => GoRouter(
       initialLocation: AppRoutes.welcome,
+      observers: <NavigatorObserver>[OnboardingRouteObserver()],
       routes: <RouteBase>[
         GoRoute(
           path: AppRoutes.welcome,
-          builder: (_, __) => const WelcomeScreen(),
+          pageBuilder: (_, state) => _slidePage(state, const WelcomeScreen()),
         ),
         GoRoute(
           path: AppRoutes.getStarted,
-          builder: (_, __) => const GetStartedScreen(),
+          pageBuilder: (_, state) =>
+              _slidePage(state, const GetStartedScreen()),
         ),
         GoRoute(
           path: AppRoutes.mobileNumber,
-          builder: (_, __) => const MobileNumberScreen(),
+          pageBuilder: (_, state) =>
+              _slidePage(state, const MobileNumberScreen()),
         ),
         GoRoute(
           path: AppRoutes.otp,
-          builder: (_, __) => const OtpScreen(),
+          pageBuilder: (_, state) => _slidePage(state, const OtpScreen()),
         ),
         GoRoute(
           path: AppRoutes.aboutYou,
-          builder: (_, __) => const AboutYouScreen(),
+          pageBuilder: (_, state) => _slidePage(state, const AboutYouScreen()),
         ),
         GoRoute(
           path: AppRoutes.symptoms,
-          builder: (_, __) => const SymptomsScreen(),
+          pageBuilder: (_, state) => _slidePage(state, const SymptomsScreen()),
         ),
         GoRoute(
           path: AppRoutes.medications,
-          builder: (_, __) => const MedicationsScreen(),
+          pageBuilder: (_, state) =>
+              _slidePage(state, const MedicationsScreen()),
         ),
         GoRoute(
           path: AppRoutes.conditions,
-          builder: (_, __) => const ConditionsScreen(),
+          pageBuilder: (_, state) => _slidePage(state, const ConditionsScreen()),
         ),
       ],
+    );
+
+Page<void> _slidePage(GoRouterState state, Widget child) => AppSlidePage<void>(
+      key: state.pageKey,
+      name: state.uri.path,
+      child: child,
     );
