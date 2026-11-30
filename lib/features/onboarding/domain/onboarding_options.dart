@@ -5,69 +5,69 @@ abstract final class OnboardingOptions {
   static const List<OnboardingOption> symptoms = [
     OnboardingOption(
       id: 'cramps',
-      iconAsset: 'assets/images/ic_symptom_cramps.png',
+      iconAsset: 'assets/images/q1_img_1.png',
     ),
     OnboardingOption(
       id: 'backPain',
-      iconAsset: 'assets/images/ic_symptom_back_pain.png',
+      iconAsset: 'assets/images/q1_img_2.png',
     ),
     OnboardingOption(
       id: 'moodSwings',
-      iconAsset: 'assets/images/ic_symptom_mood_swings.png',
+      iconAsset: 'assets/images/q1_img_3.png',
     ),
     OnboardingOption(
       id: 'bloating',
-      iconAsset: 'assets/images/ic_symptom_bloating.png',
+      iconAsset: 'assets/images/q1_img_4.png',
     ),
     OnboardingOption(
       id: 'fatigue',
-      iconAsset: 'assets/images/ic_symptom_fatigue.png',
+      iconAsset: 'assets/images/q1_img_5.png',
     ),
   ];
 
   static const List<OnboardingOption> medications = [
     OnboardingOption(
       id: 'emergencyPills',
-      iconAsset: 'assets/images/ic_medication_emergency_pills.png',
+      iconAsset: 'assets/images/q2_img_1.png',
     ),
     OnboardingOption(
       id: 'pcosMedication',
-      iconAsset: 'assets/images/ic_medication_pcos.png',
+      iconAsset: 'assets/images/q2_img_2.png',
     ),
     OnboardingOption(
       id: 'fertilityMedicines',
-      iconAsset: 'assets/images/ic_medication_fertility.png',
+      iconAsset: 'assets/images/q2_img_3.png',
     ),
     OnboardingOption(
       id: 'copperT',
-      iconAsset: 'assets/images/ic_medication_copper_t.png',
+      iconAsset: 'assets/images/q2_img_4.png',
     ),
     OnboardingOption(
       id: 'periodDelayPills',
-      iconAsset: 'assets/images/ic_medication_period_delay.png',
+      iconAsset: 'assets/images/q2_img_5.png',
     ),
   ];
 
   static const List<OnboardingOption> conditions = [
     OnboardingOption(
       id: 'lowIron',
-      iconAsset: 'assets/images/ic_condition_low_iron.png',
+      iconAsset: 'assets/images/q3_img_1.png',
     ),
     OnboardingOption(
       id: 'pcos',
-      iconAsset: 'assets/images/ic_condition_pcos.png',
+      iconAsset: 'assets/images/q3_img_2.png',
     ),
     OnboardingOption(
       id: 'diabetes',
-      iconAsset: 'assets/images/ic_condition_diabetes.png',
+      iconAsset: 'assets/images/q3_img_3.png',
     ),
     OnboardingOption(
       id: 'endometriosis',
-      iconAsset: 'assets/images/ic_condition_endometriosis.png',
+      iconAsset: 'assets/images/q3_img_4.png',
     ),
     OnboardingOption(
       id: 'adenomyosis',
-      iconAsset: 'assets/images/ic_condition_adenomyosis.png',
+      iconAsset: 'assets/images/q3_img_5.png',
     ),
   ];
 }

@@ -12,6 +12,6 @@ class OnboardingOption {
 
   final String id;
 
-  /// Centred, icon-only Figma export, e.g. `assets/images/ic_symptom_cramps.png`.
+  /// Centred, icon-only Figma export, e.g. `assets/images/q1_img_1.png`.
   final String iconAsset;
 }

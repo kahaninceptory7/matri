@@ -65,8 +65,8 @@ class SelectableOptionCard extends StatelessWidget {
                         child: Image.asset(
                           iconAsset,
                           key: const Key('option-avatar-icon'),
-                          width: 45,
-                          height: 45,
+                          width: 47,
+                          height: 47,
                           fit: BoxFit.contain,
                           filterQuality: FilterQuality.medium,
                           excludeFromSemantics: true,

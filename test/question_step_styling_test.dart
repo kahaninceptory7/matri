@@ -57,7 +57,7 @@ void main() {
           body: Center(
             child: SelectableOptionCard(
               label: 'Cramps',
-              iconAsset: 'assets/images/ic_symptom_cramps.png',
+              iconAsset: 'assets/images/q1_img_1.png',
               selected: false,
               onTap: () {},
             ),
@@ -82,8 +82,8 @@ void main() {
 
     final Center centering = avatar.child! as Center;
     final Image icon = centering.child! as Image;
-    expect(icon.width, 45);
-    expect(icon.height, 45);
+    expect(icon.width, 47);
+    expect(icon.height, 47);
     expect(icon.fit, BoxFit.contain);
   });
 }
