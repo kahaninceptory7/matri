@@ -10,23 +10,21 @@ import '../../domain/onboarding_options.dart';
 import '../../domain/onboarding_step.dart';
 import '../widgets/question_step_layout.dart';
 
-/// Screen 7 — medications and contraceptives (step 7/8).
-class MedicationsScreen extends ConsumerStatefulWidget {
-  const MedicationsScreen({super.key});
+/// Screen 6 — symptoms (step 6/8).
+class QuestionOneScreen extends ConsumerStatefulWidget {
+  const QuestionOneScreen({super.key});
 
   @override
-  ConsumerState<MedicationsScreen> createState() => _MedicationsScreenState();
+  ConsumerState<QuestionOneScreen> createState() => _SymptomsScreenState();
 }
 
-class _MedicationsScreenState extends ConsumerState<MedicationsScreen> {
+class _SymptomsScreenState extends ConsumerState<QuestionOneScreen> {
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      ref
-          .read(onboardingProvider.notifier)
-          .setStep(OnboardingSteps.medications);
+      ref.read(onboardingProvider.notifier).setStep(OnboardingSteps.symptoms);
     });
   }
 
@@ -34,16 +32,16 @@ class _MedicationsScreenState extends ConsumerState<MedicationsScreen> {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final Set<String> selected = ref.watch(
-      onboardingProvider.select((state) => state.medications),
+      onboardingProvider.select((state) => state.symptoms),
     );
 
     return QuestionStepLayout(
-      step: OnboardingSteps.medications,
-      title: l10n.medicationsTitle,
-      options: OnboardingOptions.medications,
+      step: OnboardingSteps.symptoms,
+      title: l10n.symptomsTitle,
+      options: OnboardingOptions.symptoms,
       selected: selected,
-      onToggle: ref.read(onboardingProvider.notifier).toggleMedication,
-      onContinue: () => context.push(AppRoutes.conditions),
+      onToggle: ref.read(onboardingProvider.notifier).toggleSymptom,
+      onContinue: () => context.push(AppRoutes.questionTwo),
       onBack: () => handleOnboardingBack(context, ref, didPop: false),
     );
   }

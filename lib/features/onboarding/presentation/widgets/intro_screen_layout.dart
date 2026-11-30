@@ -7,7 +7,7 @@ import '../../../../core/widgets/ambient_background.dart';
 import 'intro_logo.dart';
 
 /// Welcome intro layout: the logo uses the same top gap and size as the
-/// "Let's get you started" screen, while the horizontal column keeps the
+/// login/register screen, while the horizontal column keeps the
 /// Figma Welcome metrics (345px wide at x=29).
 ///
 /// The illustration, title and subtitle are one block, centred in the space
@@ -28,7 +28,7 @@ class IntroScreenLayout extends StatelessWidget {
   final String subtitle;
   final List<Widget> actions;
 
-  /// Same values as Get Started: 24px gap below the safe area + 56px logo.
+  /// Same values as Login Register: 24px gap below the safe area + 56px logo.
   static const double _logoGap = 24;
   static const double _logoHeight = 56;
 

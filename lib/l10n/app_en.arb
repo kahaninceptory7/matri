@@ -7,8 +7,8 @@
   "turnOnNotification": "Turn on notification",
   "anotherTime": "Another Time",
 
-  "letsGetStartedTitle": "Let’s get you started",
-  "letsGetStartedSubtitle": "Login or create an account to get started.",
+  "loginRegisterTitle": "Let’s get you started",
+  "loginRegisterSubtitle": "Login or create an account to get started.",
 
   "mobileTitle": "Enter Mobile Number",
   "mobileSubtitle": "We will send you a confirmation code",

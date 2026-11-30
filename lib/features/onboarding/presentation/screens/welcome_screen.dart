@@ -25,11 +25,11 @@ class WelcomeScreen extends ConsumerWidget {
         PrimaryButton(
           label: l10n.turnOnNotification,
           // Permissions are deliberately not requested yet.
-          onPressed: () => context.push(AppRoutes.getStarted),
+          onPressed: () => context.push(AppRoutes.loginRegister),
         ),
         AppTextButton(
           label: l10n.anotherTime,
-          onPressed: () => context.push(AppRoutes.getStarted),
+          onPressed: () => context.push(AppRoutes.loginRegister),
         ),
       ],
     );

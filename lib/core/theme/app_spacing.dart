@@ -12,7 +12,7 @@ abstract final class AppSpacing {
   static const double xl5 = 36;
   static const double xl8 = 48;
 
-  /// Welcome / Let's get you started content inset (345 wide content).
+  /// Welcome / login-register content inset (345 wide content).
   static const double introInset = 24;
 
   /// About You content inset (337 wide content).

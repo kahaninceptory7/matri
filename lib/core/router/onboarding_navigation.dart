@@ -61,11 +61,11 @@ int _stepAfterBack(String location) {
       return OnboardingSteps.mobileNumber;
     case AppRoutes.aboutYou:
       return OnboardingSteps.otp;
-    case AppRoutes.symptoms:
+    case AppRoutes.questionOne:
       return OnboardingSteps.aboutYou;
-    case AppRoutes.medications:
+    case AppRoutes.questionTwo:
       return OnboardingSteps.symptoms;
-    case AppRoutes.conditions:
+    case AppRoutes.questionThree:
       return OnboardingSteps.medications;
     default:
       return 0;

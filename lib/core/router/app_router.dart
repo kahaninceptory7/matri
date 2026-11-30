@@ -2,12 +2,12 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/onboarding/presentation/screens/about_you_screen.dart';
-import '../../features/onboarding/presentation/screens/conditions_screen.dart';
-import '../../features/onboarding/presentation/screens/get_started_screen.dart';
-import '../../features/onboarding/presentation/screens/medications_screen.dart';
+import '../../features/onboarding/presentation/screens/login_register_screen.dart';
 import '../../features/onboarding/presentation/screens/mobile_number_screen.dart';
 import '../../features/onboarding/presentation/screens/otp_screen.dart';
-import '../../features/onboarding/presentation/screens/symptoms_screen.dart';
+import '../../features/onboarding/presentation/screens/question_one_screen.dart';
+import '../../features/onboarding/presentation/screens/question_three_screen.dart';
+import '../../features/onboarding/presentation/screens/question_two_screen.dart';
 import '../../features/onboarding/presentation/screens/welcome_screen.dart';
 import 'app_routes.dart';
 import 'app_slide_page.dart';
@@ -26,9 +26,9 @@ GoRouter createAppRouter() => GoRouter(
           pageBuilder: (_, state) => _slidePage(state, const WelcomeScreen()),
         ),
         GoRoute(
-          path: AppRoutes.getStarted,
+          path: AppRoutes.loginRegister,
           pageBuilder: (_, state) =>
-              _slidePage(state, const GetStartedScreen()),
+              _slidePage(state, const LoginRegisterScreen()),
         ),
         GoRoute(
           path: AppRoutes.mobileNumber,
@@ -44,17 +44,19 @@ GoRouter createAppRouter() => GoRouter(
           pageBuilder: (_, state) => _slidePage(state, const AboutYouScreen()),
         ),
         GoRoute(
-          path: AppRoutes.symptoms,
-          pageBuilder: (_, state) => _slidePage(state, const SymptomsScreen()),
-        ),
-        GoRoute(
-          path: AppRoutes.medications,
+          path: AppRoutes.questionOne,
           pageBuilder: (_, state) =>
-              _slidePage(state, const MedicationsScreen()),
+              _slidePage(state, const QuestionOneScreen()),
         ),
         GoRoute(
-          path: AppRoutes.conditions,
-          pageBuilder: (_, state) => _slidePage(state, const ConditionsScreen()),
+          path: AppRoutes.questionTwo,
+          pageBuilder: (_, state) =>
+              _slidePage(state, const QuestionTwoScreen()),
+        ),
+        GoRoute(
+          path: AppRoutes.questionThree,
+          pageBuilder: (_, state) =>
+              _slidePage(state, const QuestionThreeScreen()),
         ),
       ],
     );

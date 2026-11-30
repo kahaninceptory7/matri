@@ -11,7 +11,7 @@ import 'package:matri/features/onboarding/application/onboarding_notifier.dart';
 import 'package:matri/features/onboarding/application/onboarding_state.dart';
 import 'package:matri/features/onboarding/domain/onboarding_step.dart';
 import 'package:matri/features/onboarding/presentation/screens/about_you_screen.dart';
-import 'package:matri/features/onboarding/presentation/screens/get_started_screen.dart';
+import 'package:matri/features/onboarding/presentation/screens/login_register_screen.dart';
 import 'package:matri/features/onboarding/presentation/screens/mobile_number_screen.dart';
 import 'package:matri/features/onboarding/presentation/screens/otp_screen.dart';
 import 'package:matri/features/onboarding/presentation/screens/welcome_screen.dart';
@@ -171,9 +171,9 @@ void main() {
     );
 
     await systemBack(tester); // OTP -> mobile number
-    await systemBack(tester); // mobile number -> let's get you started
-    expect(find.byType(GetStartedScreen), findsOneWidget);
-    await systemBack(tester); // let's get you started -> welcome
+    await systemBack(tester); // mobile number -> login/register
+    expect(find.byType(LoginRegisterScreen), findsOneWidget);
+    await systemBack(tester); // login/register -> welcome
     expect(find.byType(WelcomeScreen), findsOneWidget);
   });
 
@@ -220,7 +220,7 @@ void main() {
     for (final Type screen in <Type>[
       OtpScreen,
       MobileNumberScreen,
-      GetStartedScreen,
+      LoginRegisterScreen,
       WelcomeScreen,
     ]) {
       await systemBack(tester);

@@ -13,9 +13,9 @@ const Set<String> _stepPaths = <String>{
   AppRoutes.mobileNumber,
   AppRoutes.otp,
   AppRoutes.aboutYou,
-  AppRoutes.symptoms,
-  AppRoutes.medications,
-  AppRoutes.conditions,
+  AppRoutes.questionOne,
+  AppRoutes.questionTwo,
+  AppRoutes.questionThree,
 };
 
 /// Keeps [activeStepPath] in sync with the navigator's step routes.

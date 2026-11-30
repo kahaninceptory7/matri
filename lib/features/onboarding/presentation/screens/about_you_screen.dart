@@ -156,7 +156,7 @@ class _AboutYouScreenState extends ConsumerState<AboutYouScreen> {
           children: [
             PrimaryButton(
               label: l10n.continueLabel,
-              onPressed: () => context.push(AppRoutes.symptoms),
+              onPressed: () => context.push(AppRoutes.questionOne),
             ),
             const SizedBox(height: AppSpacing.xl4),
             TermsFooter(

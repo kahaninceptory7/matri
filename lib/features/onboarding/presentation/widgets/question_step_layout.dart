@@ -74,8 +74,8 @@ class QuestionStepLayout extends StatelessWidget {
 }
 
 String _routePath(int step) => switch (step) {
-      OnboardingSteps.symptoms => AppRoutes.symptoms,
-      OnboardingSteps.medications => AppRoutes.medications,
-      OnboardingSteps.conditions => AppRoutes.conditions,
+      OnboardingSteps.symptoms => AppRoutes.questionOne,
+      OnboardingSteps.medications => AppRoutes.questionTwo,
+      OnboardingSteps.conditions => AppRoutes.questionThree,
       _ => AppRoutes.aboutYou,
     };

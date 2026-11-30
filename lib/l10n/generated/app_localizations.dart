@@ -121,17 +121,17 @@ abstract class AppLocalizations {
   /// **'Another Time'**
   String get anotherTime;
 
-  /// No description provided for @letsGetStartedTitle.
+  /// No description provided for @loginRegisterTitle.
   ///
   /// In en, this message translates to:
   /// **'Let’s get you started'**
-  String get letsGetStartedTitle;
+  String get loginRegisterTitle;
 
-  /// No description provided for @letsGetStartedSubtitle.
+  /// No description provided for @loginRegisterSubtitle.
   ///
   /// In en, this message translates to:
   /// **'Login or create an account to get started.'**
-  String get letsGetStartedSubtitle;
+  String get loginRegisterSubtitle;
 
   /// No description provided for @mobileTitle.
   ///

@@ -4,9 +4,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:matri/core/theme/app_colors.dart';
 import 'package:matri/core/theme/app_theme.dart';
 import 'package:matri/core/widgets/selectable_option_card.dart';
-import 'package:matri/features/onboarding/presentation/screens/conditions_screen.dart';
-import 'package:matri/features/onboarding/presentation/screens/medications_screen.dart';
-import 'package:matri/features/onboarding/presentation/screens/symptoms_screen.dart';
+import 'package:matri/features/onboarding/presentation/screens/question_one_screen.dart';
+import 'package:matri/features/onboarding/presentation/screens/question_three_screen.dart';
+import 'package:matri/features/onboarding/presentation/screens/question_two_screen.dart';
 import 'package:matri/l10n/generated/app_localizations.dart';
 
 void main() {
@@ -15,15 +15,15 @@ void main() {
   final Map<String, ({Widget screen, String title})> screens =
       <String, ({Widget screen, String title})>{
     'symptoms': (
-      screen: const SymptomsScreen(),
+      screen: const QuestionOneScreen(),
       title: l10n.symptomsTitle,
     ),
     'medications': (
-      screen: const MedicationsScreen(),
+      screen: const QuestionTwoScreen(),
       title: l10n.medicationsTitle,
     ),
     'conditions': (
-      screen: const ConditionsScreen(),
+      screen: const QuestionThreeScreen(),
       title: l10n.conditionsTitle,
     ),
   };

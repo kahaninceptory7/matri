@@ -20,10 +20,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get anotherTime => 'Another Time';
 
   @override
-  String get letsGetStartedTitle => 'Let’s get you started';
+  String get loginRegisterTitle => 'Let’s get you started';
 
   @override
-  String get letsGetStartedSubtitle => 'Login or create an account to get started.';
+  String get loginRegisterSubtitle => 'Login or create an account to get started.';
 
   @override
   String get mobileTitle => 'Enter Mobile Number';

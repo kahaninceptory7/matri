@@ -9,9 +9,9 @@ import '../../../../core/widgets/primary_button.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../widgets/intro_logo.dart';
 
-/// Screen 2 — "Let's get you started".
-class GetStartedScreen extends StatelessWidget {
-  const GetStartedScreen({super.key});
+/// Screen 2 — login or register.
+class LoginRegisterScreen extends StatelessWidget {
+  const LoginRegisterScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +25,7 @@ class GetStartedScreen extends StatelessWidget {
               Expanded(
                 child: LayoutBuilder(
                   builder: (BuildContext context, BoxConstraints constraints) {
-                    // The logo keeps its Get Started position; the art, title
+                    // The logo keeps its Login Register position; the art, title
                     // and subtitle are one block centred in what remains.
                     const double logoBlockHeight =
                         AppSpacing.xxl + 56; // gap + IntroLogo height
@@ -66,13 +66,13 @@ class GetStartedScreen extends StatelessWidget {
                                     ),
                                     const SizedBox(height: AppSpacing.lg),
                                     Text(
-                                      l10n.letsGetStartedTitle,
+                                      l10n.loginRegisterTitle,
                                       textAlign: TextAlign.center,
                                       style: AppTypography.display24,
                                     ),
                                     const SizedBox(height: AppSpacing.md),
                                     Text(
-                                      l10n.letsGetStartedSubtitle,
+                                      l10n.loginRegisterSubtitle,
                                       textAlign: TextAlign.center,
                                       style: AppTypography.tagline14,
                                     ),

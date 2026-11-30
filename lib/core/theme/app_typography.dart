@@ -18,7 +18,7 @@ abstract final class AppTypography {
     color: AppColors.neutral950,
   );
 
-  /// Figma `heading/24-bold` — "Let's get you started".
+  /// Figma `heading/24-bold` — the login/register screen heading.
   static const TextStyle display24 = TextStyle(
     fontSize: 24,
     fontWeight: FontWeight.w700,

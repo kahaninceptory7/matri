@@ -86,13 +86,13 @@ void main() {
 
   testWidgets('returning from a later step animates the bar down',
       (WidgetTester tester) async {
-    await tester.pumpWidget(buildHeader(step: 8, routePath: '/conditions'));
+    await tester.pumpWidget(buildHeader(step: 8, routePath: '/question_three'));
     await tester.pump(const Duration(milliseconds: 151));
     await tester.pump();
     await tester.pumpAndSettle();
     expect(progressValue(tester), closeTo(1, 0.001));
 
-    await tester.pumpWidget(buildHeader(step: 7, routePath: '/medications'));
+    await tester.pumpWidget(buildHeader(step: 7, routePath: '/question_two'));
     expect(progressValue(tester), closeTo(1, 0.001));
 
     await tester.pump(const Duration(milliseconds: 151));
@@ -107,7 +107,7 @@ void main() {
     await tester.pump();
     await tester.pumpAndSettle();
 
-    await tester.pumpWidget(buildHeader(step: 5, routePath: '/symptoms'));
+    await tester.pumpWidget(buildHeader(step: 5, routePath: '/question_one'));
     await tester.pump(const Duration(milliseconds: 150));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
@@ -121,7 +121,7 @@ void main() {
   });
 
   testWidgets('step number rolls down when going back', (WidgetTester tester) async {
-    await tester.pumpWidget(buildHeader(step: 5, routePath: '/symptoms'));
+    await tester.pumpWidget(buildHeader(step: 5, routePath: '/question_one'));
     await tester.pump(const Duration(milliseconds: 151));
     await tester.pump();
     await tester.pumpAndSettle();

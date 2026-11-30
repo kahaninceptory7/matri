@@ -3,12 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matri/core/theme/app_theme.dart';
 import 'package:matri/features/onboarding/presentation/screens/about_you_screen.dart';
-import 'package:matri/features/onboarding/presentation/screens/conditions_screen.dart';
-import 'package:matri/features/onboarding/presentation/screens/get_started_screen.dart';
-import 'package:matri/features/onboarding/presentation/screens/medications_screen.dart';
+import 'package:matri/features/onboarding/presentation/screens/login_register_screen.dart';
 import 'package:matri/features/onboarding/presentation/screens/mobile_number_screen.dart';
 import 'package:matri/features/onboarding/presentation/screens/otp_screen.dart';
-import 'package:matri/features/onboarding/presentation/screens/symptoms_screen.dart';
+import 'package:matri/features/onboarding/presentation/screens/question_one_screen.dart';
+import 'package:matri/features/onboarding/presentation/screens/question_three_screen.dart';
+import 'package:matri/features/onboarding/presentation/screens/question_two_screen.dart';
 import 'package:matri/features/onboarding/presentation/screens/welcome_screen.dart';
 import 'package:matri/features/onboarding/presentation/widgets/intro_logo.dart';
 import 'package:matri/features/onboarding/presentation/widgets/welcome_illustration.dart';
@@ -17,13 +17,13 @@ import 'package:matri/l10n/generated/app_localizations.dart';
 void main() {
   final Map<String, Widget> screens = <String, Widget>{
     'welcome': const WelcomeScreen(),
-    'getStarted': const GetStartedScreen(),
+    'loginRegister': const LoginRegisterScreen(),
     'mobile': const MobileNumberScreen(),
     'otp': const OtpScreen(),
     'aboutYou': const AboutYouScreen(),
-    'symptoms': const SymptomsScreen(),
-    'medications': const MedicationsScreen(),
-    'conditions': const ConditionsScreen(),
+    'symptoms': const QuestionOneScreen(),
+    'medications': const QuestionTwoScreen(),
+    'conditions': const QuestionThreeScreen(),
   };
 
   for (final MapEntry<String, Widget> entry in screens.entries) {
