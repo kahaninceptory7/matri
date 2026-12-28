@@ -7,23 +7,18 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/router/onboarding_navigation.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/widgets/lavender_button.dart';
 import '../../../../core/widgets/onboarding_scaffold.dart';
 import '../../../../core/widgets/otp_box_row.dart';
-import '../../../../core/widgets/primary_button.dart';
-import '../../../../core/widgets/progress_header.dart';
 import '../../../../core/widgets/terms_footer.dart';
 import '../../../../l10n/generated/app_localizations.dart';
+import '../../../../core/widgets/onboarding_progress_bar.dart';
 import '../../application/onboarding_notifier.dart';
 import '../../application/onboarding_state.dart';
 import '../../domain/onboarding_step.dart';
-import '../widgets/intro_logo.dart';
 
-/// Screen 4 — "Enter OTP Verification" (step 3/8).
-///
-/// The Figma file contains both the empty and the filled state of this frame;
-/// one screen covers both.
+/// Verification code (step 2/7, Figma `468:4066` filled / `468:4031` empty).
 class OtpScreen extends ConsumerStatefulWidget {
   const OtpScreen({super.key});
 
@@ -33,13 +28,13 @@ class OtpScreen extends ConsumerStatefulWidget {
 
 class _OtpScreenState extends ConsumerState<OtpScreen> {
   static const int _otpLength = 5;
-  static const int _autoFetchSeconds = 30;
+  static const int _resendSeconds = 40;
   static const Duration _fadeDuration = Duration(milliseconds: 200);
 
   final TextEditingController _controller = TextEditingController();
   Timer? _autoFetchTimer;
   bool _verifying = false;
-  bool _autoFetching = false;
+  bool _countingDown = false;
   int _secondsRemaining = 0;
 
   bool get _otpComplete => _controller.text.length == _otpLength;
@@ -49,7 +44,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
     super.initState();
     _controller.addListener(_onOtpChanged);
     if (!ref.read(onboardingProvider).otpAutoFetchShown) {
-      _startAutoFetch(notify: false, markShown: false);
+      _startCountdown(notify: false, markShown: false);
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) {
           ref.read(onboardingProvider.notifier).markOtpAutoFetchShown();
@@ -70,19 +65,19 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
     if (mounted) setState(() {});
   }
 
-  void _startAutoFetch({bool notify = true, bool markShown = true}) {
+  void _startCountdown({bool notify = true, bool markShown = true}) {
     if (markShown) {
       ref.read(onboardingProvider.notifier).markOtpAutoFetchShown();
     }
     _autoFetchTimer?.cancel();
     if (notify && mounted) {
       setState(() {
-        _secondsRemaining = _autoFetchSeconds;
-        _autoFetching = true;
+        _secondsRemaining = _resendSeconds;
+        _countingDown = true;
       });
     } else {
-      _secondsRemaining = _autoFetchSeconds;
-      _autoFetching = true;
+      _secondsRemaining = _resendSeconds;
+      _countingDown = true;
     }
     _autoFetchTimer = Timer.periodic(const Duration(seconds: 1), (Timer timer) {
       if (!mounted) {
@@ -94,7 +89,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
         timer.cancel();
         setState(() {
           _secondsRemaining = 0;
-          _autoFetching = false;
+          _countingDown = false;
         });
         return;
       }
@@ -118,18 +113,21 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
     handleOnboardingBack(context, ref, didPop: false, isBusy: _verifying);
   }
 
+  void _editNumber() {
+    if (Navigator.of(context).canPop()) Navigator.of(context).pop();
+  }
+
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
-    final String phoneNumber = ref.watch(
-      onboardingProvider.select((OnboardingState state) => state.phoneNumber),
-    );
-    final String maskedNumber = _maskPhoneNumber(phoneNumber);
+    final OnboardingState state = ref.watch(onboardingProvider);
+    final String phoneNumber =
+        '${state.countryDialCode} ${state.phoneNumber}'.trim();
 
     return OnboardingPopScope(
       isBusy: _verifying,
       child: OnboardingScaffold(
-        header: ProgressHeader(
+        header: OnboardingProgressBar(
           step: OnboardingSteps.otp,
           totalSteps: OnboardingSteps.total,
           routePath: AppRoutes.otp,
@@ -138,36 +136,90 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
         ),
         body: Column(
           children: [
-            const SizedBox(height: AppSpacing.xxl),
-            const IntroLogo(height: 50),
-            const SizedBox(height: AppSpacing.xl5),
-            Image.asset(
-              'assets/images/otp_phone.png',
-              width: 224,
-              height: 190,
-              filterQuality: FilterQuality.medium,
-              excludeFromSemantics: true,
+            const SizedBox(height: 67),
+            SizedBox(
+              height: 244,
+              child: Stack(
+                children: [
+                  // Figma `security_shield_checkmark 1` placeholder.
+                  Positioned(
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    child: Center(
+                      child: SizedBox(
+                        key: const Key('otp-shield-placeholder'),
+                        width: 223,
+                        height: 223,
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    top: 183,
+                    left: 0,
+                    right: 0,
+                    child: Text(
+                      l10n.otpTitle,
+                      textAlign: TextAlign.center,
+                      style: AppTypography.heading24.copyWith(
+                        height: 36 / 24,
+                        fontFamily: AppTypography.poppins,
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    top: 222,
+                    left: 0,
+                    right: 0,
+                    child: Center(
+                      child: Semantics(
+                        button: true,
+                        label: l10n.editPhoneNumber,
+                        excludeSemantics: true,
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: _editNumber,
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  l10n.otpSubtitle(phoneNumber),
+                                  overflow: TextOverflow.ellipsis,
+                                  style: AppTypography.subtitle14.copyWith(
+                                    fontFamily: AppTypography.poppins,
+                                    fontSize: 14,
+                                    height: 21 / 14,
+                                    color: AppColors.neutral600,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 7),
+                              const SizedBox(
+                                key: Key('otp-edit-number-icon'),
+                                width: 16,
+                                height: 17,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
-            const SizedBox(height: AppSpacing.xxl),
-            Text(
-              l10n.otpTitle,
-              textAlign: TextAlign.center,
-              style: AppTypography.heading24,
-            ),
-            const SizedBox(height: AppSpacing.xs),
-            Text(
-              l10n.otpSubtitle(maskedNumber),
-              textAlign: TextAlign.center,
-              style: AppTypography.subtitle14,
-            ),
-            const SizedBox(height: AppSpacing.xl5),
+            const SizedBox(height: 17),
             OtpBoxRow(
               controller: _controller,
               length: _otpLength,
+              maxBoxWidth: 45,
+              boxHeight: 42,
+              gap: 9,
               digitSemanticsLabelBuilder: (int index) =>
                   l10n.otpDigitLabel(index + 1, _otpLength),
             ),
-            const SizedBox(height: AppSpacing.xxl),
+            const SizedBox(height: 40),
             AnimatedSwitcher(
               key: const Key('otp-status-stack'),
               duration: _fadeDuration,
@@ -176,95 +228,71 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
               layoutBuilder:
                   (Widget? currentChild, List<Widget> previousChildren) {
                 return Stack(
-                  alignment: Alignment.center,
+                  alignment: Alignment.topCenter,
                   children: <Widget>[
                     ...previousChildren,
                     if (currentChild != null) currentChild,
                   ],
                 );
               },
-              child: _autoFetching
-                  ? _AutoFetchRow(
-                      key: const ValueKey<String>('auto-fetch'),
-                      label: l10n.autoFetchingOtp,
+              child: _countingDown
+                  ? _CountdownRow(
+                      key: const ValueKey<String>('countdown'),
                       seconds: _secondsRemaining,
                     )
                   : _ResendRow(
                       key: const ValueKey<String>('resend'),
                       prompt: l10n.resendPrompt,
                       action: l10n.resendAction,
-                      onTap: () => _startAutoFetch(),
+                      onTap: () => _startCountdown(),
                     ),
             ),
           ],
         ),
-        bottom: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            PrimaryButton(
-              label: l10n.continueLabel,
-              onPressed: _otpComplete ? _continue : null,
-            ),
-            const SizedBox(height: AppSpacing.xl5),
-            TermsFooter(
-              prefix: l10n.termsPrefix,
-              termsLabel: l10n.termsOfUse,
-              middle: l10n.termsMiddle,
-              privacyLabel: l10n.privacyPolicy,
-              onTermsTap: () {},
-              onPrivacyTap: () {},
-            ),
-          ],
+        bottom: LavenderButton(
+          label: l10n.continueLabel,
+          height: 48,
+          radius: 24,
+          onPressed: _otpComplete ? _continue : null,
+        ),
+        footer: TermsFooter(
+          prefix: l10n.termsPrefix,
+          termsLabel: l10n.termsOfUse,
+          middle: l10n.termsMiddle,
+          privacyLabel: l10n.privacyPolicy,
+          onTermsTap: () {},
+          onPrivacyTap: () {},
         ),
       ),
     );
   }
 }
 
-/// Hides every digit except the last three (e.g. `9876543210` → `*******210`).
-String _maskPhoneNumber(String phoneNumber) {
-  final String digits = phoneNumber.replaceAll(RegExp(r'\D'), '');
-  if (digits.length <= 3) return digits;
-  return '${'*' * (digits.length - 3)}${digits.substring(digits.length - 3)}';
-}
-
-/// `mm:ss` countdown shown while the OTP is being auto-fetched.
+/// `00:40 Sec` countdown (Figma `468:4083`).
 String _formatCountdown(int seconds) =>
-    '00:${seconds.toString().padLeft(2, '0')}';
+    '00:${seconds.toString().padLeft(2, '0')} Sec';
 
-class _AutoFetchRow extends StatelessWidget {
-  const _AutoFetchRow({
-    super.key,
-    required this.label,
-    required this.seconds,
-  });
+class _CountdownRow extends StatelessWidget {
+  const _CountdownRow({super.key, required this.seconds});
 
-  final String label;
   final int seconds;
 
   @override
   Widget build(BuildContext context) {
     final String countdown = _formatCountdown(seconds);
     return Semantics(
-      label: '$label $countdown',
-      child: Wrap(
-        alignment: WrapAlignment.center,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          ExcludeSemantics(
-            child: Text(
-              countdown,
-              style: AppTypography.resend14.copyWith(
-                fontWeight: FontWeight.w600,
-                color: AppColors.brand,
-              ),
-            ),
+      label: countdown,
+      child: ExcludeSemantics(
+        child: Text(
+          countdown,
+          style: AppTypography.resend14.copyWith(
+            fontFamily: AppTypography.poppins,
+            fontSize: 16,
+            height: 24 / 16,
+            fontWeight: FontWeight.w500,
+            color: AppColors.neutral600,
           ),
-          const SizedBox(width: 8),
-          ExcludeSemantics(
-            child: Text(label, style: AppTypography.resend14),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -289,7 +317,10 @@ class _ResendRow extends StatelessWidget {
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         Text(prompt,
-            style: AppTypography.resend14, textAlign: TextAlign.center),
+            style: AppTypography.resend14.copyWith(
+              fontFamily: AppTypography.poppins,
+            ),
+            textAlign: TextAlign.center),
         Semantics(
           button: true,
           label: action,
@@ -297,10 +328,11 @@ class _ResendRow extends StatelessWidget {
             behavior: HitTestBehavior.opaque,
             onTap: onTap,
             child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 12),
+              padding: const EdgeInsets.symmetric(vertical: 2),
               child: Text(
                 action,
                 style: AppTypography.resendLink14.copyWith(
+                  fontFamily: AppTypography.poppins,
                   fontWeight: FontWeight.w700,
                 ),
               ),

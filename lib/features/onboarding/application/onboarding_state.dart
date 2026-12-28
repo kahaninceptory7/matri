@@ -18,7 +18,7 @@ class OnboardingState {
     this.otpAutoFetchShown = false,
   });
 
-  /// Current step number from [OnboardingSteps] (0 outside the eight steps).
+  /// Current step number from [OnboardingSteps] (0 outside the seven steps).
   final int step;
 
   final Set<String> symptoms;

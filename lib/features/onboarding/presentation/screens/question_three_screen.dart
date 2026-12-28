@@ -41,6 +41,7 @@ class _ConditionsScreenState extends ConsumerState<QuestionThreeScreen> {
       onToggle: ref.read(onboardingProvider.notifier).toggleCondition,
       // The flow ends here: the home screen is not part of this task.
       onContinue: () {},
+      onSkip: () {},
       onBack: () => handleOnboardingBack(context, ref, didPop: false),
     );
   }

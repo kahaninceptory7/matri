@@ -11,13 +11,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeTitle => 'Welcome To Matri';
 
   @override
-  String get welcomeTagline => 'Matri helps you ease period pain and\nfeel better with personalized care.';
+  String get welcomeTagline => 'Matri helps you ease period pain and feel better with personalized care.';
 
   @override
-  String get turnOnNotification => 'Turn on notification';
-
-  @override
-  String get anotherTime => 'Another Time';
+  String get letsGetStarted => 'Let’s Get Started';
 
   @override
   String get loginRegisterTitle => 'Let’s get you started';
@@ -26,10 +23,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginRegisterSubtitle => 'Login or create an account to get started.';
 
   @override
-  String get mobileTitle => 'Enter Mobile Number';
+  String get mobileTitle => 'Enter your Mobile Number';
 
   @override
   String get mobileSubtitle => 'We will send you a confirmation code';
+
+  @override
+  String get havingTrouble => 'Having trouble? ';
+
+  @override
+  String get getHelp => 'Get Help';
 
   @override
   String get mobileNumberLabel => 'Mobile number';
@@ -44,15 +47,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get verify => 'Verify';
 
   @override
-  String get otpTitle => 'Enter OTP Verification';
+  String get otpTitle => 'OTP Verification';
 
   @override
   String otpSubtitle(String phoneNumber) {
-    return 'We are automatically detecting sms has sent to your mobile number $phoneNumber';
+    return 'Enter OTP Recevied on $phoneNumber';
   }
 
   @override
-  String get autoFetchingOtp => 'Auto fetching OTP';
+  String get editPhoneNumber => 'Edit mobile number';
 
   @override
   String otpDigitLabel(int index, int total) {
@@ -60,10 +63,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get resendPrompt => 'Don’t receive the OTP? ';
+  String get resendPrompt => 'Didn’t get the code? ';
 
   @override
-  String get resendAction => 'Resend';
+  String get resendAction => 'Resend Code';
 
   @override
   String get aboutYouTitle => 'About You';
@@ -90,6 +93,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dateOfBirthHint => 'DD/MM/YYYY';
 
   @override
+  String get height => 'Height';
+
+  @override
+  String get heightPlaceholder => '5ft 2in';
+
+  @override
+  String get weight => 'Weight';
+
+  @override
+  String get weightPlaceholder => '132.2 Ib';
+
+  @override
   String get location => 'Location';
 
   @override
@@ -102,7 +117,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get next => 'Next';
 
   @override
-  String get symptomsTitle => 'What Symptoms do you usually experience in period ?';
+  String get symptomsTitle => 'What symptoms do you usually experience during your period?';
 
   @override
   String get symptomCramps => 'Cramps';
@@ -117,10 +132,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get symptomBloating => 'Bloating';
 
   @override
-  String get symptomFatigue => 'Fatigue';
+  String get optionOthers => 'Others';
 
   @override
-  String get medicationsTitle => 'Have you used any medications or contraceptives that may affect your period?';
+  String get medicationsTitle => 'Have you taken any medication that could affect your cycle?';
 
   @override
   String get medicationEmergencyPills => 'Emergency Pills';
@@ -132,16 +147,49 @@ class AppLocalizationsEn extends AppLocalizations {
   String get medicationFertilityMedicines => 'Fertility Medicines';
 
   @override
-  String get medicationCopperT => 'Copper-T / IUD';
+  String get medicationHormonalOralInjections => 'Hormonal Oral / Injections';
 
   @override
-  String get medicationPeriodDelayPills => 'Period Delay Pills';
+  String get periodPainTitle => 'When did your period and pain start and end?';
 
   @override
-  String get conditionsTitle => 'Do you currently have, or have you previously been diagnosed with, any of these health conditions?';
+  String get periodDateLabel => 'Select Period Date';
 
   @override
-  String get conditionLowIron => 'Low Iron Levels (Anaemia)';
+  String get crampsDateLabel => 'Start Period Pain';
+
+  @override
+  String get startDate => 'Start Date';
+
+  @override
+  String get endDate => 'End Date';
+
+  @override
+  String get flowLevel => 'Flow level';
+
+  @override
+  String get painIntensity => 'Pain Intensity';
+
+  @override
+  String get levelLow => 'Low';
+
+  @override
+  String get levelMedium => 'Medium';
+
+  @override
+  String get levelHigh => 'High';
+
+  @override
+  String get levelSevere => 'Severe';
+
+  @override
+  String get periodPainNote => 'Don`t worry if you`re not sure-this can be updated anytime.';
+
+  @override
+  String get conditionsTitle => 'Have you been diagnosed with any of these conditions?';
+
+  @override
+  String get conditionThyroid => 'Thyroid';
 
   @override
   String get conditionPcos => 'PCOS / PCOD';
@@ -150,13 +198,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get conditionDiabetes => 'Diabetes / Insulin Resistance';
 
   @override
-  String get conditionEndometriosis => 'Endometriosis';
-
-  @override
-  String get conditionAdenomyosis => 'Adenomyosis';
+  String get conditionLowIron => 'Low Iron Levels (Anaemia)';
 
   @override
   String get continueLabel => 'Continue';
+
+  @override
+  String get skipLabel => 'Skip';
 
   @override
   String get backButtonLabel => 'Back';
@@ -167,7 +215,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get termsPrefix => 'By continuing you are agreeing with\n';
+  String get termsPrefix => 'By continuing you are agree with\n';
 
   @override
   String get termsOfUse => 'Terms Of Use';

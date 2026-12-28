@@ -1,4 +1,5 @@
 import 'package:country_code_picker/country_code_picker.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,15 +11,13 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_radii.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/widgets/lavender_button.dart';
 import '../../../../core/widgets/onboarding_scaffold.dart';
-import '../../../../core/widgets/primary_button.dart';
-import '../../../../core/widgets/progress_header.dart';
-import '../../../../core/widgets/terms_footer.dart';
+import '../../../../core/widgets/onboarding_progress_bar.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../application/onboarding_notifier.dart';
 import '../../application/onboarding_state.dart';
 import '../../domain/onboarding_step.dart';
-import '../widgets/intro_logo.dart';
 
 /// Poppins styles measured from Figma frame 82-1669. The family is repeated
 /// here so these spans render identically even outside the app theme.
@@ -26,9 +25,11 @@ class _MobileNumberStyles {
   static final TextStyle heading = AppTypography.heading24.copyWith(
     fontFamily: AppTypography.poppins,
     color: AppColors.neutral900,
+    height: 36 / 24,
   );
   static final TextStyle subtitle = AppTypography.subtitle14.copyWith(
     fontFamily: AppTypography.poppins,
+    height: 21 / 14,
   );
   static final TextStyle phone = AppTypography.phoneValue.copyWith(
     fontFamily: AppTypography.poppins,
@@ -38,7 +39,7 @@ class _MobileNumberStyles {
   );
 }
 
-/// Screen 3 — "Enter your mobile number" (step 2/8).
+/// Screen 3 — "Enter your Mobile Number" (step 1/7, Figma `468:3650`).
 class MobileNumberScreen extends ConsumerStatefulWidget {
   const MobileNumberScreen({super.key});
 
@@ -90,71 +91,99 @@ class _MobileNumberScreenState extends ConsumerState<MobileNumberScreen> {
 
     return OnboardingPopScope(
       child: OnboardingScaffold(
-        header: ProgressHeader(
+        header: OnboardingProgressBar(
           step: OnboardingSteps.mobileNumber,
           totalSteps: OnboardingSteps.total,
           routePath: AppRoutes.mobileNumber,
           backSemanticsLabel: l10n.backButtonLabel,
           onBack: () => handleOnboardingBack(context, ref, didPop: false),
         ),
-        body: Column(
-          children: [
-            const SizedBox(height: AppSpacing.xxl),
-            const IntroLogo(height: 50),
-            const SizedBox(height: AppSpacing.xl5),
-            Image.asset(
-              'assets/images/mobile_phone.png',
-              width: 224,
-              height: 245,
-              filterQuality: FilterQuality.medium,
-              excludeFromSemantics: true,
-            ),
-            const SizedBox(height: AppSpacing.xxl),
-            Text(
-              l10n.mobileTitle,
-              textAlign: TextAlign.center,
-              style: _MobileNumberStyles.heading,
-            ),
-            const SizedBox(height: AppSpacing.xs),
-            Text(
-              l10n.mobileSubtitle,
-              textAlign: TextAlign.center,
-              style: _MobileNumberStyles.subtitle,
-            ),
-            const SizedBox(height: AppSpacing.xl8),
-            _PhoneNumberField(
-              controller: _controller,
-              semanticsLabel: l10n.mobileNumberLabel,
-              initialCountryCode: countryCode,
-              onCountryChanged:
-                  ref.read(onboardingProvider.notifier).setCountryCode,
-              onDialCodeChanged: (String value) => _dialCode = value,
-              pickerTitle: l10n.countryPickerTitle,
-              searchHint: l10n.countryPickerSearchHint,
-              valueStyle: _MobileNumberStyles.phone,
-              maxDigits: _requiredDigits,
-            ),
-          ],
+        body: Builder(
+          builder: (BuildContext context) {
+            final double scale = MediaQuery.sizeOf(context).width / 393;
+            double s(double v) => v * scale;
+
+            return Column(
+              children: [
+                SizedBox(height: s(42)),
+                Image.asset(
+                  'assets/images/welcome_woman.png',
+                  width: s(184),
+                  height: s(265),
+                  filterQuality: FilterQuality.medium,
+                  excludeFromSemantics: true,
+                ),
+                SizedBox(height: s(17)),
+                Text(
+                  l10n.mobileTitle,
+                  textAlign: TextAlign.center,
+                  style: _MobileNumberStyles.heading.copyWith(
+                    fontSize: 24 * scale,
+                  ),
+                ),
+                SizedBox(height: s(2)),
+                Text(
+                  l10n.mobileSubtitle,
+                  textAlign: TextAlign.center,
+                  style: _MobileNumberStyles.subtitle.copyWith(
+                    fontSize: 14 * scale,
+                  ),
+                ),
+                SizedBox(height: s(32)),
+                _PhoneNumberField(
+                  controller: _controller,
+                  semanticsLabel: l10n.mobileNumberLabel,
+                  initialCountryCode: countryCode,
+                  onCountryChanged:
+                      ref.read(onboardingProvider.notifier).setCountryCode,
+                  onDialCodeChanged: (String value) => _dialCode = value,
+                  pickerTitle: l10n.countryPickerTitle,
+                  searchHint: l10n.countryPickerSearchHint,
+                  valueStyle: _MobileNumberStyles.phone,
+                  maxDigits: _requiredDigits,
+                ),
+              ],
+            );
+          },
         ),
-        bottom: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            PrimaryButton(
-              label: l10n.verify,
-              onPressed: _phoneComplete ? _verify : null,
-            ),
-            const SizedBox(height: AppSpacing.xl5),
-            TermsFooter(
-              prefix: l10n.termsPrefix,
-              termsLabel: l10n.termsOfUse,
-              middle: l10n.termsMiddle,
-              privacyLabel: l10n.privacyPolicy,
-              onTermsTap: () {},
-              onPrivacyTap: () {},
-            ),
-          ],
+        bottom: LavenderButton(
+          label: l10n.verify,
+          onPressed: _phoneComplete ? _verify : null,
+        ),
+        footer: _HelpFooter(
+          prefix: l10n.havingTrouble,
+          action: l10n.getHelp,
         ),
       ),
+    );
+  }
+}
+
+/// Single-line "Having trouble? Get Help" footer with a tappable help link.
+class _HelpFooter extends StatelessWidget {
+  const _HelpFooter({required this.prefix, required this.action});
+
+  final String prefix;
+  final String action;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text.rich(
+      TextSpan(
+        children: [
+          TextSpan(
+            text: prefix,
+            style: AppTypography.terms14,
+          ),
+          TextSpan(
+            text: action,
+            style: AppTypography.termsLink14,
+            semanticsLabel: action,
+            recognizer: TapGestureRecognizer()..onTap = () {},
+          ),
+        ],
+      ),
+      textAlign: TextAlign.center,
     );
   }
 }
@@ -186,7 +215,7 @@ class _PhoneNumberField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const OutlineInputBorder outline = OutlineInputBorder(
-      borderRadius: AppRadii.smAll,
+      borderRadius: AppRadii.fieldAll,
       borderSide: BorderSide(color: AppColors.neutral500),
     );
 

@@ -6,7 +6,7 @@ import 'package:go_router/go_router.dart';
 ///
 /// The incoming page slides in from the right while the outgoing page drifts
 /// slightly left and dims (the same parallax feel as a platform push). Popping
-/// simply runs the animation backwards, so back navigation looks the same.
+/// simply runs the animations backwards, so back navigation looks the same.
 class AppSlidePage<T> extends CustomTransitionPage<T> {
   const AppSlidePage({
     required super.child,

@@ -106,20 +106,14 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeTagline.
   ///
   /// In en, this message translates to:
-  /// **'Matri helps you ease period pain and\nfeel better with personalized care.'**
+  /// **'Matri helps you ease period pain and feel better with personalized care.'**
   String get welcomeTagline;
 
-  /// No description provided for @turnOnNotification.
+  /// No description provided for @letsGetStarted.
   ///
   /// In en, this message translates to:
-  /// **'Turn on notification'**
-  String get turnOnNotification;
-
-  /// No description provided for @anotherTime.
-  ///
-  /// In en, this message translates to:
-  /// **'Another Time'**
-  String get anotherTime;
+  /// **'Let’s Get Started'**
+  String get letsGetStarted;
 
   /// No description provided for @loginRegisterTitle.
   ///
@@ -136,7 +130,7 @@ abstract class AppLocalizations {
   /// No description provided for @mobileTitle.
   ///
   /// In en, this message translates to:
-  /// **'Enter Mobile Number'**
+  /// **'Enter your Mobile Number'**
   String get mobileTitle;
 
   /// No description provided for @mobileSubtitle.
@@ -144,6 +138,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'We will send you a confirmation code'**
   String get mobileSubtitle;
+
+  /// No description provided for @havingTrouble.
+  ///
+  /// In en, this message translates to:
+  /// **'Having trouble? '**
+  String get havingTrouble;
+
+  /// No description provided for @getHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Help'**
+  String get getHelp;
 
   /// No description provided for @mobileNumberLabel.
   ///
@@ -172,20 +178,20 @@ abstract class AppLocalizations {
   /// No description provided for @otpTitle.
   ///
   /// In en, this message translates to:
-  /// **'Enter OTP Verification'**
+  /// **'OTP Verification'**
   String get otpTitle;
 
   /// No description provided for @otpSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'We are automatically detecting sms has sent to your mobile number {phoneNumber}'**
+  /// **'Enter OTP Recevied on {phoneNumber}'**
   String otpSubtitle(String phoneNumber);
 
-  /// No description provided for @autoFetchingOtp.
+  /// No description provided for @editPhoneNumber.
   ///
   /// In en, this message translates to:
-  /// **'Auto fetching OTP'**
-  String get autoFetchingOtp;
+  /// **'Edit mobile number'**
+  String get editPhoneNumber;
 
   /// No description provided for @otpDigitLabel.
   ///
@@ -196,13 +202,13 @@ abstract class AppLocalizations {
   /// No description provided for @resendPrompt.
   ///
   /// In en, this message translates to:
-  /// **'Don’t receive the OTP? '**
+  /// **'Didn’t get the code? '**
   String get resendPrompt;
 
   /// No description provided for @resendAction.
   ///
   /// In en, this message translates to:
-  /// **'Resend'**
+  /// **'Resend Code'**
   String get resendAction;
 
   /// No description provided for @aboutYouTitle.
@@ -253,6 +259,30 @@ abstract class AppLocalizations {
   /// **'DD/MM/YYYY'**
   String get dateOfBirthHint;
 
+  /// No description provided for @height.
+  ///
+  /// In en, this message translates to:
+  /// **'Height'**
+  String get height;
+
+  /// No description provided for @heightPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'5ft 2in'**
+  String get heightPlaceholder;
+
+  /// No description provided for @weight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get weight;
+
+  /// No description provided for @weightPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'132.2 Ib'**
+  String get weightPlaceholder;
+
   /// No description provided for @location.
   ///
   /// In en, this message translates to:
@@ -280,7 +310,7 @@ abstract class AppLocalizations {
   /// No description provided for @symptomsTitle.
   ///
   /// In en, this message translates to:
-  /// **'What Symptoms do you usually experience in period ?'**
+  /// **'What symptoms do you usually experience during your period?'**
   String get symptomsTitle;
 
   /// No description provided for @symptomCramps.
@@ -307,16 +337,16 @@ abstract class AppLocalizations {
   /// **'Bloating'**
   String get symptomBloating;
 
-  /// No description provided for @symptomFatigue.
+  /// No description provided for @optionOthers.
   ///
   /// In en, this message translates to:
-  /// **'Fatigue'**
-  String get symptomFatigue;
+  /// **'Others'**
+  String get optionOthers;
 
   /// No description provided for @medicationsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Have you used any medications or contraceptives that may affect your period?'**
+  /// **'Have you taken any medication that could affect your cycle?'**
   String get medicationsTitle;
 
   /// No description provided for @medicationEmergencyPills.
@@ -337,29 +367,95 @@ abstract class AppLocalizations {
   /// **'Fertility Medicines'**
   String get medicationFertilityMedicines;
 
-  /// No description provided for @medicationCopperT.
+  /// No description provided for @medicationHormonalOralInjections.
   ///
   /// In en, this message translates to:
-  /// **'Copper-T / IUD'**
-  String get medicationCopperT;
+  /// **'Hormonal Oral / Injections'**
+  String get medicationHormonalOralInjections;
 
-  /// No description provided for @medicationPeriodDelayPills.
+  /// No description provided for @periodPainTitle.
   ///
   /// In en, this message translates to:
-  /// **'Period Delay Pills'**
-  String get medicationPeriodDelayPills;
+  /// **'When did your period and pain start and end?'**
+  String get periodPainTitle;
+
+  /// No description provided for @periodDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Period Date'**
+  String get periodDateLabel;
+
+  /// No description provided for @crampsDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Period Pain'**
+  String get crampsDateLabel;
+
+  /// No description provided for @startDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Date'**
+  String get startDate;
+
+  /// No description provided for @endDate.
+  ///
+  /// In en, this message translates to:
+  /// **'End Date'**
+  String get endDate;
+
+  /// No description provided for @flowLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Flow level'**
+  String get flowLevel;
+
+  /// No description provided for @painIntensity.
+  ///
+  /// In en, this message translates to:
+  /// **'Pain Intensity'**
+  String get painIntensity;
+
+  /// No description provided for @levelLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get levelLow;
+
+  /// No description provided for @levelMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get levelMedium;
+
+  /// No description provided for @levelHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get levelHigh;
+
+  /// No description provided for @levelSevere.
+  ///
+  /// In en, this message translates to:
+  /// **'Severe'**
+  String get levelSevere;
+
+  /// No description provided for @periodPainNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Don`t worry if you`re not sure-this can be updated anytime.'**
+  String get periodPainNote;
 
   /// No description provided for @conditionsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Do you currently have, or have you previously been diagnosed with, any of these health conditions?'**
+  /// **'Have you been diagnosed with any of these conditions?'**
   String get conditionsTitle;
 
-  /// No description provided for @conditionLowIron.
+  /// No description provided for @conditionThyroid.
   ///
   /// In en, this message translates to:
-  /// **'Low Iron Levels (Anaemia)'**
-  String get conditionLowIron;
+  /// **'Thyroid'**
+  String get conditionThyroid;
 
   /// No description provided for @conditionPcos.
   ///
@@ -373,23 +469,23 @@ abstract class AppLocalizations {
   /// **'Diabetes / Insulin Resistance'**
   String get conditionDiabetes;
 
-  /// No description provided for @conditionEndometriosis.
+  /// No description provided for @conditionLowIron.
   ///
   /// In en, this message translates to:
-  /// **'Endometriosis'**
-  String get conditionEndometriosis;
-
-  /// No description provided for @conditionAdenomyosis.
-  ///
-  /// In en, this message translates to:
-  /// **'Adenomyosis'**
-  String get conditionAdenomyosis;
+  /// **'Low Iron Levels (Anaemia)'**
+  String get conditionLowIron;
 
   /// No description provided for @continueLabel.
   ///
   /// In en, this message translates to:
   /// **'Continue'**
   String get continueLabel;
+
+  /// No description provided for @skipLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skipLabel;
 
   /// No description provided for @backButtonLabel.
   ///
@@ -406,7 +502,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsPrefix.
   ///
   /// In en, this message translates to:
-  /// **'By continuing you are agreeing with\n'**
+  /// **'By continuing you are agree with\n'**
   String get termsPrefix;
 
   /// No description provided for @termsOfUse.

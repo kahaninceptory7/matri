@@ -41,12 +41,16 @@ abstract final class AppColors {
   /// Card border in the question screens.
   static const Color optionBorder = Color(0xFFDCC6F2);
 
-  // Ambient background glows from Figma node `103:572` ----------------------
-  // The SVG ellipse fills are #FD587A @ 24% and #C294EC @ 44%, each inside a
-  // group with 80% opacity, so the effective alphas are baked in here.
-  static const Color glowPink = Color(0x31FD587A);
-  static const Color glowLavender = Color(0x5AC294EC);
-  static const Color glowBlush = Color(0xFFFDF9F9);
+  /// Selected option card in the questionnaire steps.
+  static const Color optionSelectedBorder = Color(0xFFC0A3E8);
+
+  /// About You card fill and thin border (`468:3758`).
+  static const Color surfaceLavender = Color(0xFFF7F0FC);
+  static const Color surfaceBorder = Color(0xFFE4E2E6);
+
+  /// Period / pain level card fill and border (`468:4104`).
+  static const Color levelCardSurface = Color(0xFFF3EAFB);
+  static const Color levelCardBorder = Color(0xFFE4D6F3);
 
   // Disabled primary button gradient (Figma `Rectangle 76`).
   static const Color disabledStart = Color(0xFFB7B0B7);

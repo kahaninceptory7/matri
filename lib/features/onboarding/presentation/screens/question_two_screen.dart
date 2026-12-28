@@ -44,6 +44,7 @@ class _MedicationsScreenState extends ConsumerState<QuestionTwoScreen> {
       selected: selected,
       onToggle: ref.read(onboardingProvider.notifier).toggleMedication,
       onContinue: () => context.push(AppRoutes.questionThree),
+      onSkip: () => context.push(AppRoutes.questionThree),
       onBack: () => handleOnboardingBack(context, ref, didPop: false),
     );
   }

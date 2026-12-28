@@ -3,22 +3,23 @@
   "appTitle": "Matri",
 
   "welcomeTitle": "Welcome To Matri",
-  "welcomeTagline": "Matri helps you ease period pain and\nfeel better with personalized care.",
-  "turnOnNotification": "Turn on notification",
-  "anotherTime": "Another Time",
+  "welcomeTagline": "Matri helps you ease period pain and feel better with personalized care.",
+  "letsGetStarted": "Let’s Get Started",
 
   "loginRegisterTitle": "Let’s get you started",
   "loginRegisterSubtitle": "Login or create an account to get started.",
 
-  "mobileTitle": "Enter Mobile Number",
+  "mobileTitle": "Enter your Mobile Number",
   "mobileSubtitle": "We will send you a confirmation code",
+  "havingTrouble": "Having trouble? ",
+  "getHelp": "Get Help",
   "mobileNumberLabel": "Mobile number",
   "countryPickerTitle": "Select country",
   "countryPickerSearchHint": "Search country",
   "verify": "Verify",
 
-  "otpTitle": "Enter OTP Verification",
-  "otpSubtitle": "We are automatically detecting sms has sent to your mobile number {phoneNumber}",
+  "otpTitle": "OTP Verification",
+  "otpSubtitle": "Enter OTP Recevied on {phoneNumber}",
   "@otpSubtitle": {
     "placeholders": {
       "phoneNumber": {
@@ -26,7 +27,7 @@
       }
     }
   },
-  "autoFetchingOtp": "Auto fetching OTP",
+  "editPhoneNumber": "Edit mobile number",
   "otpDigitLabel": "OTP digit {index} of {total}",
   "@otpDigitLabel": {
     "placeholders": {
@@ -38,8 +39,8 @@
       }
     }
   },
-  "resendPrompt": "Don’t receive the OTP? ",
-  "resendAction": "Resend",
+  "resendPrompt": "Didn’t get the code? ",
+  "resendAction": "Resend Code",
 
   "aboutYouTitle": "About You",
   "aboutYouSubtitle": "Let’s get to know you better.",
@@ -49,33 +50,49 @@
   "fullNameHint": "Enter Your Name",
   "dateOfBirth": "Date of Birth",
   "dateOfBirthHint": "DD/MM/YYYY",
+  "height": "Height",
+  "heightPlaceholder": "5ft 2in",
+  "weight": "Weight",
+  "weightPlaceholder": "132.2 Ib",
   "location": "Location",
   "cityHint": "Select your city",
   "cityPickerTitle": "Select your city",
   "next": "Next",
 
-  "symptomsTitle": "What Symptoms do you usually experience in period ?",
+  "symptomsTitle": "What symptoms do you usually experience during your period?",
   "symptomCramps": "Cramps",
   "symptomBackPain": "Back pain",
   "symptomMoodSwings": "Mood swings",
   "symptomBloating": "Bloating",
-  "symptomFatigue": "Fatigue",
+  "optionOthers": "Others",
 
-  "medicationsTitle": "Have you used any medications or contraceptives that may affect your period?",
+  "medicationsTitle": "Have you taken any medication that could affect your cycle?",
   "medicationEmergencyPills": "Emergency Pills",
   "medicationPcosMedication": "PCOS Medication",
   "medicationFertilityMedicines": "Fertility Medicines",
-  "medicationCopperT": "Copper-T / IUD",
-  "medicationPeriodDelayPills": "Period Delay Pills",
+  "medicationHormonalOralInjections": "Hormonal Oral / Injections",
 
-  "conditionsTitle": "Do you currently have, or have you previously been diagnosed with, any of these health conditions?",
-  "conditionLowIron": "Low Iron Levels (Anaemia)",
+  "periodPainTitle": "When did your period and pain start and end?",
+  "periodDateLabel": "Select Period Date",
+  "crampsDateLabel": "Start Period Pain",
+  "startDate": "Start Date",
+  "endDate": "End Date",
+  "flowLevel": "Flow level",
+  "painIntensity": "Pain Intensity",
+  "levelLow": "Low",
+  "levelMedium": "Medium",
+  "levelHigh": "High",
+  "levelSevere": "Severe",
+  "periodPainNote": "Don`t worry if you`re not sure-this can be updated anytime.",
+
+  "conditionsTitle": "Have you been diagnosed with any of these conditions?",
+  "conditionThyroid": "Thyroid",
   "conditionPcos": "PCOS / PCOD",
   "conditionDiabetes": "Diabetes / Insulin Resistance",
-  "conditionEndometriosis": "Endometriosis",
-  "conditionAdenomyosis": "Adenomyosis",
+  "conditionLowIron": "Low Iron Levels (Anaemia)",
 
   "continueLabel": "Continue",
+  "skipLabel": "Skip",
   "backButtonLabel": "Back",
   "progressLabel": "{step}/{total}",
   "@progressLabel": {
@@ -89,7 +106,7 @@
     }
   },
 
-  "termsPrefix": "By continuing you are agreeing with\n",
+  "termsPrefix": "By continuing you are agree with\n",
   "termsOfUse": "Terms Of Use",
   "termsMiddle": " and ",
   "privacyPolicy": "Privacy Policy"

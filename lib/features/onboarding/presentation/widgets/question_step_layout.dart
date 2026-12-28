@@ -2,18 +2,20 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/router/onboarding_navigation.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_radii.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/widgets/lavender_button.dart';
 import '../../../../core/widgets/onboarding_scaffold.dart';
-import '../../../../core/widgets/primary_button.dart';
-import '../../../../core/widgets/progress_header.dart';
+import '../../../../core/widgets/onboarding_progress_bar.dart';
 import '../../../../core/widgets/selectable_option_card.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../domain/onboarding_option.dart';
 import '../../domain/onboarding_step.dart';
 import 'option_label.dart';
 
-/// Shared layout for the three multi-select steps (6/8, 7/8, 8/8).
+/// Shared layout for the three multi-select steps (5/7, 6/7, 7/7).
 class QuestionStepLayout extends StatelessWidget {
   const QuestionStepLayout({
     required this.step,
@@ -23,6 +25,7 @@ class QuestionStepLayout extends StatelessWidget {
     required this.onToggle,
     required this.onContinue,
     required this.onBack,
+    this.onSkip,
     super.key,
   });
 
@@ -33,6 +36,7 @@ class QuestionStepLayout extends StatelessWidget {
   final ValueChanged<String> onToggle;
   final VoidCallback onContinue;
   final VoidCallback onBack;
+  final VoidCallback? onSkip;
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +44,7 @@ class QuestionStepLayout extends StatelessWidget {
 
     return OnboardingPopScope(
       child: OnboardingScaffold(
-        header: ProgressHeader(
+        header: OnboardingProgressBar(
           step: step,
           totalSteps: OnboardingSteps.total,
           routePath: _routePath(step),
@@ -52,7 +56,7 @@ class QuestionStepLayout extends StatelessWidget {
           children: [
             const SizedBox(height: AppSpacing.md),
             Text(title, style: AppTypography.questionTitle20),
-            const SizedBox(height: AppSpacing.xxl),
+            const SizedBox(height: AppSpacing.xl4),
             for (int i = 0; i < options.length; i++) ...[
               if (i > 0) const SizedBox(height: AppSpacing.optionGap),
               SelectableOptionCard(
@@ -64,10 +68,13 @@ class QuestionStepLayout extends StatelessWidget {
             ],
           ],
         ),
-        bottom: PrimaryButton(
+        bottom: LavenderButton(
           label: l10n.continueLabel,
           onPressed: selected.isEmpty ? null : onContinue,
         ),
+        footer: onSkip == null
+            ? null
+            : _SkipButton(label: l10n.skipLabel, onPressed: onSkip!),
       ),
     );
   }
@@ -79,3 +86,32 @@ String _routePath(int step) => switch (step) {
       OnboardingSteps.conditions => AppRoutes.questionThree,
       _ => AppRoutes.aboutYou,
     };
+
+class _SkipButton extends StatelessWidget {
+  const _SkipButton({required this.label, required this.onPressed});
+
+  final String label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 48,
+      width: double.infinity,
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: AppRadii.lgAll,
+        child: InkWell(
+          borderRadius: AppRadii.lgAll,
+          onTap: onPressed,
+          child: Center(
+            child: Text(
+              label,
+              style: AppTypography.button16.copyWith(color: AppColors.black),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

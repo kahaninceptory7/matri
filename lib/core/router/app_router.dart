@@ -5,9 +5,11 @@ import '../../features/onboarding/presentation/screens/about_you_screen.dart';
 import '../../features/onboarding/presentation/screens/login_register_screen.dart';
 import '../../features/onboarding/presentation/screens/mobile_number_screen.dart';
 import '../../features/onboarding/presentation/screens/otp_screen.dart';
+import '../../features/onboarding/presentation/screens/period_pain_screen.dart';
 import '../../features/onboarding/presentation/screens/question_one_screen.dart';
 import '../../features/onboarding/presentation/screens/question_three_screen.dart';
 import '../../features/onboarding/presentation/screens/question_two_screen.dart';
+import '../../features/onboarding/presentation/screens/splash_screen.dart';
 import '../../features/onboarding/presentation/screens/welcome_screen.dart';
 import 'app_routes.dart';
 import 'app_slide_page.dart';
@@ -18,9 +20,13 @@ final GoRouter appRouter = createAppRouter();
 
 /// A fresh router with the same routes, used by widget tests.
 GoRouter createAppRouter() => GoRouter(
-      initialLocation: AppRoutes.welcome,
+      initialLocation: AppRoutes.splash,
       observers: <NavigatorObserver>[OnboardingRouteObserver()],
       routes: <RouteBase>[
+        GoRoute(
+          path: AppRoutes.splash,
+          pageBuilder: (_, state) => _slidePage(state, const SplashScreen()),
+        ),
         GoRoute(
           path: AppRoutes.welcome,
           pageBuilder: (_, state) => _slidePage(state, const WelcomeScreen()),
@@ -42,6 +48,11 @@ GoRouter createAppRouter() => GoRouter(
         GoRoute(
           path: AppRoutes.aboutYou,
           pageBuilder: (_, state) => _slidePage(state, const AboutYouScreen()),
+        ),
+        GoRoute(
+          path: AppRoutes.periodPain,
+          pageBuilder: (_, state) =>
+              _slidePage(state, const PeriodPainScreen()),
         ),
         GoRoute(
           path: AppRoutes.questionOne,

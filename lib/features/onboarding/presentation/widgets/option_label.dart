@@ -13,28 +13,24 @@ String onboardingOptionLabel(AppLocalizations l10n, String id) {
       return l10n.symptomMoodSwings;
     case 'bloating':
       return l10n.symptomBloating;
-    case 'fatigue':
-      return l10n.symptomFatigue;
     case 'emergencyPills':
       return l10n.medicationEmergencyPills;
     case 'pcosMedication':
       return l10n.medicationPcosMedication;
     case 'fertilityMedicines':
       return l10n.medicationFertilityMedicines;
-    case 'copperT':
-      return l10n.medicationCopperT;
-    case 'periodDelayPills':
-      return l10n.medicationPeriodDelayPills;
+    case 'hormonalOralInjections':
+      return l10n.medicationHormonalOralInjections;
     case 'lowIron':
       return l10n.conditionLowIron;
     case 'pcos':
       return l10n.conditionPcos;
     case 'diabetes':
       return l10n.conditionDiabetes;
-    case 'endometriosis':
-      return l10n.conditionEndometriosis;
-    case 'adenomyosis':
-      return l10n.conditionAdenomyosis;
+    case 'thyroid':
+      return l10n.conditionThyroid;
+    case 'others':
+      return l10n.optionOthers;
     default:
       return id;
   }

@@ -4,10 +4,10 @@ import '../theme/app_colors.dart';
 import '../theme/app_radii.dart';
 import '../theme/app_typography.dart';
 
-/// One multi-select card from the question screens (Figma 62 high, 12 radius).
+/// One multi-select pill card from the question screens (Figma 62 high).
 ///
-/// The Figma frames only show the unselected state; selection reuses the
-/// brand purple so the choice is visible and accessible.
+/// The icon is kept as the empty lavender placeholder disc until final
+/// artwork is supplied.
 class SelectableOptionCard extends StatelessWidget {
   const SelectableOptionCard({
     required this.label,
@@ -32,15 +32,17 @@ class SelectableOptionCard extends StatelessWidget {
         height: 62,
         child: Material(
           color: selected ? AppColors.lavender100 : AppColors.white,
-          borderRadius: AppRadii.lgAll,
+          borderRadius: AppRadii.optionCardAll,
           child: InkWell(
-            borderRadius: AppRadii.lgAll,
+            borderRadius: AppRadii.optionCardAll,
             onTap: onTap,
             child: DecoratedBox(
               decoration: BoxDecoration(
-                borderRadius: AppRadii.lgAll,
+                borderRadius: AppRadii.optionCardAll,
                 border: Border.all(
-                  color: selected ? AppColors.brand : AppColors.optionBorder,
+                  color: selected
+                      ? AppColors.optionSelectedBorder
+                      : AppColors.optionBorder,
                   width: selected ? 1.5 : 1,
                 ),
               ),
@@ -62,15 +64,21 @@ class SelectableOptionCard extends StatelessWidget {
                         shape: BoxShape.circle,
                       ),
                       child: Center(
-                        child: Image.asset(
-                          iconAsset,
-                          key: const Key('option-avatar-icon'),
-                          width: 47,
-                          height: 47,
-                          fit: BoxFit.contain,
-                          filterQuality: FilterQuality.medium,
-                          excludeFromSemantics: true,
-                        ),
+                        child: iconAsset.isEmpty
+                            ? const SizedBox(
+                                key: Key('option-avatar-icon'),
+                                width: 24,
+                                height: 24,
+                              )
+                            : Image.asset(
+                                iconAsset,
+                                key: const Key('option-avatar-icon'),
+                                width: 47,
+                                height: 47,
+                                fit: BoxFit.contain,
+                                filterQuality: FilterQuality.medium,
+                                excludeFromSemantics: true,
+                              ),
                       ),
                     ),
                     const SizedBox(width: 20),

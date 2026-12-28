@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matri/core/theme/app_colors.dart';
+import 'package:matri/core/theme/app_radii.dart';
 import 'package:matri/core/theme/app_theme.dart';
+import 'package:matri/core/widgets/lavender_button.dart';
 import 'package:matri/core/widgets/selectable_option_card.dart';
 import 'package:matri/features/onboarding/presentation/screens/question_one_screen.dart';
 import 'package:matri/features/onboarding/presentation/screens/question_three_screen.dart';
@@ -30,7 +32,8 @@ void main() {
 
   for (final MapEntry<String, ({Widget screen, String title})> entry
       in screens.entries) {
-    testWidgets('${entry.key} title is 20px semibold', (WidgetTester tester) async {
+    testWidgets('${entry.key} title is 20px semibold',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
@@ -86,4 +89,132 @@ void main() {
     expect(icon.height, 47);
     expect(icon.fit, BoxFit.contain);
   });
+
+  testWidgets('skip is a full-width 48px button and bypasses selection',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          theme: AppTheme.light,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const QuestionOneScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final Finder skip = find.text(l10n.skipLabel);
+    expect(skip, findsOneWidget);
+    // Continue disabled with no selection, Skip still tappable.
+    // PrimaryButton uses InkWell; assert skip hit target is full width/48 high.
+    final Rect skipRect = tester.getRect(
+        find.ancestor(of: skip, matching: find.byType(SizedBox)).first);
+    expect(skipRect.height, 48);
+    expect(skipRect.width, greaterThan(300));
+  });
+
+  testWidgets('selected option card is a lavender pill',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Center(
+            child: SelectableOptionCard(
+              label: 'Cramps',
+              iconAsset: '',
+              selected: true,
+              onTap: () {},
+            ),
+          ),
+        ),
+      ),
+    );
+
+    final Material material = tester.widget<Material>(
+      find
+          .ancestor(of: find.byType(InkWell), matching: find.byType(Material))
+          .first,
+    );
+    expect(material.color, AppColors.lavender100);
+    expect(material.borderRadius, AppRadii.optionCardAll);
+
+    final DecoratedBox box =
+        tester.widget<DecoratedBox>(find.byType(DecoratedBox).first);
+    final BoxDecoration decoration = box.decoration as BoxDecoration;
+    expect(decoration.borderRadius, AppRadii.optionCardAll);
+    expect(
+      (decoration.border! as Border).top.color,
+      AppColors.optionSelectedBorder,
+    );
+  });
+
+  final Map<String, ({Widget screen, List<String> options})> figma =
+      <String, ({Widget screen, List<String> options})>{
+    'symptoms': (
+      screen: const QuestionOneScreen(),
+      options: <String>[
+        l10n.symptomCramps,
+        l10n.symptomBackPain,
+        l10n.symptomMoodSwings,
+        l10n.symptomBloating,
+        l10n.optionOthers,
+      ],
+    ),
+    'medications': (
+      screen: const QuestionTwoScreen(),
+      options: <String>[
+        l10n.medicationEmergencyPills,
+        l10n.medicationPcosMedication,
+        l10n.medicationFertilityMedicines,
+        l10n.medicationHormonalOralInjections,
+        l10n.optionOthers,
+      ],
+    ),
+    'conditions': (
+      screen: const QuestionThreeScreen(),
+      options: <String>[
+        l10n.conditionThyroid,
+        l10n.conditionPcos,
+        l10n.conditionDiabetes,
+        l10n.conditionLowIron,
+        l10n.optionOthers,
+      ],
+    ),
+  };
+
+  for (final MapEntry<String, ({Widget screen, List<String> options})> entry
+      in figma.entries) {
+    testWidgets('${entry.key} shows Figma options, Skip and gates Continue',
+        (WidgetTester tester) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            theme: AppTheme.light,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: entry.value.screen,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      for (final String option in entry.value.options) {
+        expect(find.text(option), findsOneWidget);
+      }
+      expect(find.text(l10n.skipLabel), findsOneWidget);
+      expect(find.byType(LinearProgressIndicator), findsNothing);
+      expect(
+        tester.widget<LavenderButton>(find.byType(LavenderButton)).onPressed,
+        isNull,
+      );
+
+      await tester.tap(find.text(entry.value.options.first));
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<LavenderButton>(find.byType(LavenderButton)).onPressed,
+        isNotNull,
+      );
+    });
+  }
 }

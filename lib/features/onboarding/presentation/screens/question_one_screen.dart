@@ -42,6 +42,7 @@ class _SymptomsScreenState extends ConsumerState<QuestionOneScreen> {
       selected: selected,
       onToggle: ref.read(onboardingProvider.notifier).toggleSymptom,
       onContinue: () => context.push(AppRoutes.questionTwo),
+      onSkip: () => context.push(AppRoutes.questionTwo),
       onBack: () => handleOnboardingBack(context, ref, didPop: false),
     );
   }

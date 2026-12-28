@@ -7,8 +7,8 @@ import '../theme/app_typography.dart';
 
 /// Label + outlined input used by the About You fields.
 ///
-/// All fields share one skin: 16px label and value, 8px corners, a grey
-/// outline at rest, and the primary purple outline while focused.
+/// All fields share one skin: white fill, lavender outline, 28px corners,
+/// and the primary purple outline while focused.
 class LabeledTextField extends StatefulWidget {
   const LabeledTextField({
     required this.label,
@@ -22,12 +22,18 @@ class LabeledTextField extends StatefulWidget {
     this.inputFormatters,
     this.onChanged,
     this.semanticsButton = false,
+    this.height = 50,
+    this.labelStyle = AppTypography.fieldLabel16,
+    this.padding = const EdgeInsets.symmetric(horizontal: 18),
     super.key,
   });
 
   final String label;
   final String hint;
   final String semanticsLabel;
+  final double height;
+  final TextStyle labelStyle;
+  final EdgeInsetsGeometry padding;
   final TextEditingController? controller;
   final TextInputType? keyboardType;
   final bool readOnly;
@@ -66,24 +72,25 @@ class _LabeledTextFieldState extends State<LabeledTextField> {
   @override
   Widget build(BuildContext context) {
     final Color borderColor =
-        _focusNode.hasFocus ? AppColors.brand : AppColors.neutral500;
+        _focusNode.hasFocus ? AppColors.brand : AppColors.lavender200;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(widget.label, style: AppTypography.fieldLabel16),
+        Text(widget.label, style: widget.labelStyle),
         const SizedBox(height: 10),
         Semantics(
           button: widget.semanticsButton,
           textField: !widget.semanticsButton,
           label: widget.semanticsLabel,
           child: Container(
-            height: 50,
+            height: widget.height,
             decoration: BoxDecoration(
-              borderRadius: AppRadii.mdAll,
+              color: AppColors.white,
+              borderRadius: AppRadii.fieldAll,
               border: Border.all(color: borderColor),
             ),
-            padding: const EdgeInsets.symmetric(horizontal: 18),
+            padding: widget.padding,
             child: Row(
               children: [
                 Expanded(

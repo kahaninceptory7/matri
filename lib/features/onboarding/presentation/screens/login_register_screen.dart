@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/router/app_routes.dart';
@@ -57,6 +58,14 @@ class LoginRegisterScreen extends StatelessWidget {
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     SizedBox(
+                                      height: 500,
+                                      child: SvgPicture.asset(
+                                        'assets/images/icon.svg',
+                                        height: 200,
+                                        fit: BoxFit.contain,
+                                      ),
+                                    ),
+                                    SizedBox(
                                       height: 289,
                                       child: Image.asset(
                                         'assets/images/intro_sofa.png',
@@ -76,6 +85,7 @@ class LoginRegisterScreen extends StatelessWidget {
                                       textAlign: TextAlign.center,
                                       style: AppTypography.tagline14,
                                     ),
+
                                   ],
                                 ),
                               ),

@@ -7,11 +7,11 @@ import 'package:meta/meta.dart';
 class OnboardingOption {
   const OnboardingOption({
     required this.id,
-    required this.iconAsset,
+    this.iconAsset = '',
   });
 
   final String id;
 
-  /// Centred, icon-only Figma export, e.g. `assets/images/q1_img_1.png`.
+  /// Centred icon asset (PNG/SVG path later). Empty shows a placeholder disc.
   final String iconAsset;
 }

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matri/core/router/onboarding_route_observer.dart';
-import 'package:matri/core/theme/app_radii.dart';
 import 'package:matri/core/theme/app_theme.dart';
-import 'package:matri/core/widgets/progress_header.dart';
+import 'package:matri/core/widgets/onboarding_progress_bar.dart';
 
 void main() {
   setUp(() {
@@ -15,7 +15,7 @@ void main() {
       MaterialApp(
         theme: AppTheme.light,
         home: Scaffold(
-          body: ProgressHeader(
+          body: OnboardingProgressBar(
             step: step,
             totalSteps: 8,
             routePath: routePath,
@@ -26,12 +26,13 @@ void main() {
       );
 
   double progressValue(WidgetTester tester) =>
-      tester.widget<LinearProgressIndicator>(find.byType(LinearProgressIndicator)).value!;
+      tester
+          .widget<Align>(find.byKey(const Key('progress-wave-fill')))
+          .widthFactor! *
+      (336.3 / 302);
 
-  double counterOpacity(WidgetTester tester) => tester
-      .widget<FadeTransition>(find.byType(FadeTransition))
-      .opacity
-      .value;
+  double counterOpacity(WidgetTester tester) =>
+      tester.widget<FadeTransition>(find.byType(FadeTransition)).opacity.value;
 
   Offset incomingNumberOffset(WidgetTester tester) => tester
       .widget<SlideTransition>(find.byKey(const Key('step-number-incoming')))
@@ -43,22 +44,29 @@ void main() {
       .position
       .value;
 
-  testWidgets('progress track is a pill and the back arrow shares its tap center',
+  testWidgets('progress track is the Figma lavender wave with purple fill',
       (WidgetTester tester) async {
     await tester.pumpWidget(buildHeader(step: 5, routePath: '/about-you'));
 
     expect(
-      tester.getCenter(find.byType(Icon)),
-      tester.getCenter(find.byType(IconButton)),
+      tester.getCenter(find.byType(SvgPicture)).dx,
+      tester.getCenter(find.byType(IconButton)).dx,
     );
-
-    final LinearProgressIndicator progress =
-        tester.widget<LinearProgressIndicator>(
-      find.byType(LinearProgressIndicator),
+    expect(
+      tester
+          .widgetList<Image>(find.byType(Image))
+          .map((Image image) => (image.image as AssetImage).assetName),
+      containsAll(<String>[
+        'assets/images/figma_lavender_wave.png',
+        'assets/images/figma_purple_wave.png',
+      ]),
     );
-    expect(progress.borderRadius, AppRadii.barAll);
-    expect(tester.getSize(find.byType(LinearProgressIndicator)).height, 8);
-    expect(find.byType(ClipRRect), findsNothing);
+    expect(
+      tester
+          .widget<Align>(find.byKey(const Key('progress-wave-fill')))
+          .widthFactor,
+      0,
+    );
   });
 
   testWidgets('progress fills after a delay and fades the counter in',
@@ -84,6 +92,36 @@ void main() {
     expect(lastDisplayedProgress.value, closeTo(5 / 8, 0.001));
   });
 
+  testWidgets('mascot moves with the wave forward and backward',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(buildHeader(step: 5, routePath: '/about-you'));
+    final Finder mascot = find.byKey(const Key('progress-mascot'));
+    final double start = tester.getTopLeft(mascot).dx;
+
+    await tester.pump(const Duration(milliseconds: 151));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    final double middle = tester.getTopLeft(mascot).dx;
+    expect(middle, greaterThan(start));
+
+    await tester.pumpAndSettle();
+    final double forward = tester.getTopLeft(mascot).dx;
+    expect(forward, greaterThan(middle));
+    expect(find.text('5/8'), findsOneWidget);
+
+    await tester.pumpWidget(buildHeader(step: 4, routePath: '/mobile-number'));
+    expect(tester.getTopLeft(mascot).dx, closeTo(forward, 0.01));
+
+    await tester.pump(const Duration(milliseconds: 151));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(tester.getTopLeft(mascot).dx, lessThan(forward));
+
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(mascot).dx,
+        closeTo(start + (forward - start) * 4 / 5, 0.01));
+  });
+
   testWidgets('returning from a later step animates the bar down',
       (WidgetTester tester) async {
     await tester.pumpWidget(buildHeader(step: 8, routePath: '/question_three'));
@@ -101,7 +139,8 @@ void main() {
     expect(progressValue(tester), closeTo(7 / 8, 0.001));
   });
 
-  testWidgets('step number rolls up when advancing', (WidgetTester tester) async {
+  testWidgets('step number rolls up when advancing',
+      (WidgetTester tester) async {
     await tester.pumpWidget(buildHeader(step: 4, routePath: '/about-you'));
     await tester.pump(const Duration(milliseconds: 151));
     await tester.pump();
@@ -120,7 +159,8 @@ void main() {
     expect(outgoingNumberOffset(tester).dy, -24);
   });
 
-  testWidgets('step number rolls down when going back', (WidgetTester tester) async {
+  testWidgets('step number rolls down when going back',
+      (WidgetTester tester) async {
     await tester.pumpWidget(buildHeader(step: 5, routePath: '/question_one'));
     await tester.pump(const Duration(milliseconds: 151));
     await tester.pump();

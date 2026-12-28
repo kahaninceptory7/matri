@@ -11,7 +11,6 @@ import 'package:matri/features/onboarding/application/onboarding_notifier.dart';
 import 'package:matri/features/onboarding/application/onboarding_state.dart';
 import 'package:matri/features/onboarding/domain/onboarding_step.dart';
 import 'package:matri/features/onboarding/presentation/screens/about_you_screen.dart';
-import 'package:matri/features/onboarding/presentation/screens/login_register_screen.dart';
 import 'package:matri/features/onboarding/presentation/screens/mobile_number_screen.dart';
 import 'package:matri/features/onboarding/presentation/screens/otp_screen.dart';
 import 'package:matri/features/onboarding/presentation/screens/welcome_screen.dart';
@@ -40,13 +39,21 @@ void main() {
         ),
       );
 
-  /// The welcome screen keeps its Figma size and scrolls on shorter viewports,
-  /// so run these flow tests at the design frame size (393x852).
+  /// Run at the design frame size (393x852).
   Future<void> pumpApp(WidgetTester tester) async {
     tester.view.physicalSize = const Size(393, 852);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(buildApp());
+    await tester.pump(); // splash
+    // Lottie decodes its dotLottie archive and images with real async work.
+    for (int i = 0; i < 10; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      await tester.pump();
+    }
+    await tester.pump(const Duration(seconds: 4)); // mascot Lottie finishes
     await tester.pumpAndSettle();
   }
 
@@ -64,9 +71,7 @@ void main() {
   }
 
   Future<void> reachMobileNumber(WidgetTester tester) async {
-    await tester.tap(find.text(l10n.turnOnNotification));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text(l10n.continueLabel));
+    await tester.tap(find.text(l10n.letsGetStarted));
     await tester.pumpAndSettle();
     expect(find.byType(MobileNumberScreen), findsOneWidget);
   }
@@ -85,52 +90,58 @@ void main() {
     expect(find.byType(AboutYouScreen), findsOneWidget);
   }
 
-  testWidgets('system back between steps keeps selections and updates 6→7→8',
+  Future<void> continuePastPeriodPain(WidgetTester tester) async {
+    expect(find.text('4/7'), findsOneWidget);
+    await tester.tap(find.text(l10n.continueLabel));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('system back between steps keeps selections and updates 5→6→7',
       (WidgetTester tester) async {
     await pumpApp(tester);
     await reachAboutYou(tester);
 
-    await tester.tap(find.text(l10n.next));
+    await tester.tap(find.text(l10n.continueLabel));
     await tester.pumpAndSettle();
-    expect(find.text('6/8'), findsOneWidget);
+    await continuePastPeriodPain(tester);
+    expect(find.text('5/7'), findsOneWidget);
     await tester.tap(find.text(l10n.symptomCramps));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text(l10n.continueLabel));
     await tester.pumpAndSettle();
-    expect(find.text('7/8'), findsOneWidget);
+    expect(find.text('6/7'), findsOneWidget);
     await tester.tap(find.text(l10n.medicationEmergencyPills));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text(l10n.continueLabel));
     await tester.pumpAndSettle();
-    expect(find.text('8/8'), findsOneWidget);
+    expect(find.text('7/7'), findsOneWidget);
     await tester.tap(find.text(l10n.conditionLowIron));
     await tester.pumpAndSettle();
 
     await systemBack(tester);
-    expect(find.text('7/8'), findsOneWidget);
+    expect(find.text('6/7'), findsOneWidget);
     OnboardingState state = container.read(onboardingProvider);
-    expect(state.step, 7);
-    expect(state.symptoms, <String>{'cramps'});
-    expect(state.medications, <String>{'emergencyPills'});
-    expect(state.conditions, <String>{'lowIron'});
-
-    await systemBack(tester);
-    expect(find.text('6/8'), findsOneWidget);
-    state = container.read(onboardingProvider);
     expect(state.step, 6);
     expect(state.symptoms, <String>{'cramps'});
     expect(state.medications, <String>{'emergencyPills'});
     expect(state.conditions, <String>{'lowIron'});
 
-    // The in-app arrow runs the same handler as system back.
-    await tester.tap(find.byIcon(Icons.arrow_back_ios_new));
-    await tester.pumpAndSettle();
-    expect(find.byType(AboutYouScreen), findsOneWidget);
-    expect(find.text('5/8'), findsOneWidget);
+    await systemBack(tester);
+    expect(find.text('5/7'), findsOneWidget);
     state = container.read(onboardingProvider);
     expect(state.step, 5);
+    expect(state.symptoms, <String>{'cramps'});
+    expect(state.medications, <String>{'emergencyPills'});
+    expect(state.conditions, <String>{'lowIron'});
+
+    // The in-app arrow runs the same handler as system back.
+    await tester.tap(find.bySemanticsLabel(l10n.backButtonLabel));
+    await tester.pumpAndSettle();
+    expect(find.text('4/7'), findsOneWidget);
+    state = container.read(onboardingProvider);
+    expect(state.step, 4);
     expect(state.symptoms, <String>{'cramps'});
     expect(state.medications, <String>{'emergencyPills'});
     expect(state.conditions, <String>{'lowIron'});
@@ -160,7 +171,8 @@ void main() {
       tester.widget<TextField>(find.byType(TextField)).controller!.text,
       '9876543210',
     );
-    expect(container.read(onboardingProvider).step, 2);
+    expect(
+        container.read(onboardingProvider).step, OnboardingSteps.mobileNumber);
 
     await tester.tap(find.text(l10n.verify));
     await tester.pumpAndSettle();
@@ -171,9 +183,7 @@ void main() {
     );
 
     await systemBack(tester); // OTP -> mobile number
-    await systemBack(tester); // mobile number -> login/register
-    expect(find.byType(LoginRegisterScreen), findsOneWidget);
-    await systemBack(tester); // login/register -> welcome
+    await systemBack(tester); // mobile number -> welcome
     expect(find.byType(WelcomeScreen), findsOneWidget);
   });
 
@@ -220,7 +230,6 @@ void main() {
     for (final Type screen in <Type>[
       OtpScreen,
       MobileNumberScreen,
-      LoginRegisterScreen,
       WelcomeScreen,
     ]) {
       await systemBack(tester);

@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:matri/core/theme/app_colors.dart';
 import 'package:matri/core/theme/app_theme.dart';
-import 'package:matri/core/widgets/primary_button.dart';
+import 'package:matri/core/widgets/lavender_button.dart';
 import 'package:matri/features/onboarding/presentation/screens/mobile_number_screen.dart';
 import 'package:matri/l10n/generated/app_localizations.dart';
 
@@ -25,7 +26,8 @@ void main() {
   }
 
   bool verifyEnabled(WidgetTester tester) =>
-      tester.widget<PrimaryButton>(find.byType(PrimaryButton)).onPressed != null;
+      tester.widget<LavenderButton>(find.byType(LavenderButton)).onPressed !=
+      null;
 
   testWidgets('phone field uses 16sp for the dial code and entered number',
       (WidgetTester tester) async {
@@ -65,6 +67,36 @@ void main() {
     expect(
       tester.widget<TextField>(find.byType(TextField)).controller!.text,
       '9876543210',
+    );
+  });
+
+  testWidgets('Verify is a lavender pill with a disabled gradient',
+      (WidgetTester tester) async {
+    await pumpScreen(tester);
+
+    DecoratedBox disabled = tester.widget<DecoratedBox>(
+      find.descendant(
+        of: find.byType(LavenderButton),
+        matching: find.byType(DecoratedBox),
+      ),
+    );
+    expect(disabled.decoration, isA<BoxDecoration>());
+    expect((disabled.decoration! as BoxDecoration).gradient, isNotNull);
+    expect(tester.getSize(find.byType(LavenderButton)).height, 48);
+
+    await tester.enterText(find.byType(TextField), '9876543210');
+    await tester.pumpAndSettle();
+
+    disabled = tester.widget<DecoratedBox>(
+      find.descendant(
+        of: find.byType(LavenderButton),
+        matching: find.byType(DecoratedBox),
+      ),
+    );
+    expect((disabled.decoration! as BoxDecoration).gradient, isNull);
+    expect(
+      (disabled.decoration! as BoxDecoration).color,
+      AppColors.lavender200.withAlpha(0xB8),
     );
   });
 }

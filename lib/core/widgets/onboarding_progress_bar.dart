@@ -1,19 +1,19 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../router/onboarding_route_observer.dart';
-import '../theme/app_colors.dart';
-import '../theme/app_radii.dart';
 import '../theme/app_typography.dart';
 
 /// Progress fraction shown by the active step screen. Shared so going Back can
 /// animate from the step being left instead of starting again from zero.
 final ValueNotifier<double> lastDisplayedProgress = ValueNotifier<double>(0);
 
-/// Back arrow + animated 8px progress track + `n/8` counter (Figma `Frame 179`).
-class ProgressHeader extends StatefulWidget {
-  const ProgressHeader({
+/// Back chevron + animated Figma wavy ribbon with a riding mascot + `n/7`
+/// counter (Figma `468:3650`).
+class OnboardingProgressBar extends StatefulWidget {
+  const OnboardingProgressBar({
     required this.step,
     required this.totalSteps,
     required this.onBack,
@@ -27,15 +27,15 @@ class ProgressHeader extends StatefulWidget {
   final VoidCallback onBack;
   final String backSemanticsLabel;
 
-  /// Used to replay the animation when this step becomes visible again after
+  /// Used to replay the animations when this step becomes visible again after
   /// a Back pop. Call sites pass their [AppRoutes] path.
   final String? routePath;
 
   @override
-  State<ProgressHeader> createState() => _ProgressHeaderState();
+  State<OnboardingProgressBar> createState() => _OnboardingProgressBarState();
 }
 
-class _ProgressHeaderState extends State<ProgressHeader>
+class _OnboardingProgressBarState extends State<OnboardingProgressBar>
     with SingleTickerProviderStateMixin {
   static const Duration startDelay = Duration(milliseconds: 150);
   static const Duration animationDuration = Duration(milliseconds: 600);
@@ -71,7 +71,7 @@ class _ProgressHeaderState extends State<ProgressHeader>
   }
 
   @override
-  void didUpdateWidget(covariant ProgressHeader oldWidget) {
+  void didUpdateWidget(covariant OnboardingProgressBar oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.step != widget.step ||
         oldWidget.totalSteps != widget.totalSteps ||
@@ -225,53 +225,123 @@ class _ProgressHeaderState extends State<ProgressHeader>
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 48,
-      child: Row(
-        children: [
-          Semantics(
-            button: true,
-            label: widget.backSemanticsLabel,
-            child: SizedBox(
-              width: 48,
-              height: 48,
-              child: IconButton(
-                onPressed: widget.onBack,
-                padding: EdgeInsets.zero,
-                iconSize: 28,
-                icon: const Icon(
-                  Icons.keyboard_arrow_left_rounded,
-                  size: 28,
-                  color: AppColors.black,
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(width: 4),
-          Expanded(
-            child: SizedBox(
-              height: 8,
-              child: AnimatedBuilder(
-                animation: _controller,
-                builder: (BuildContext context, Widget? child) =>
-                    LinearProgressIndicator(
-                  value: _progress.value,
-                  borderRadius: AppRadii.barAll,
-                  backgroundColor: AppColors.lavender100,
-                  valueColor: const AlwaysStoppedAnimation<Color>(
-                    AppColors.lavender200,
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints) {
+        final double scale = constraints.maxWidth / 393;
+        const double waveWidth = 302;
+        const double waveImageWidth = 336.3;
+
+        return SizedBox(
+          height: 48,
+          child: Stack(
+            children: [
+              // Lavender wave, purple fill and the mascot all share one
+              // animation so the mascot rides the leading edge on Next/Back.
+              Positioned.fill(
+                child: AnimatedBuilder(
+                  animation: _controller,
+                  builder: (BuildContext context, Widget? child) => Stack(
+                    children: [
+                      // Figma `468:3704` / `468:3705`.
+                      Positioned(
+                        left: 43 * scale,
+                        top: 24 * scale,
+                        width: waveWidth * scale,
+                        height: 13 * scale,
+                        child: ClipRect(
+                          child: Stack(
+                            children: [
+                              Positioned(
+                                left: 0,
+                                top: -0.09 * scale,
+                                width: waveImageWidth * scale,
+                                height: 13.18 * scale,
+                                child: Image.asset(
+                                  'assets/images/figma_lavender_wave.png',
+                                  fit: BoxFit.fill,
+                                  excludeFromSemantics: true,
+                                ),
+                              ),
+                              Positioned(
+                                left: 0,
+                                top: -0.09 * scale,
+                                child: ClipRect(
+                                  child: Align(
+                                    key: const Key('progress-wave-fill'),
+                                    alignment: Alignment.topLeft,
+                                    widthFactor: (_progress.value * waveWidth) /
+                                        waveImageWidth,
+                                    child: SizedBox(
+                                      width: waveImageWidth * scale,
+                                      height: 13.18 * scale,
+                                      child: Image.asset(
+                                        'assets/images/figma_purple_wave.png',
+                                        fit: BoxFit.fill,
+                                        excludeFromSemantics: true,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      // Figma `468:3703` — 59x46 mascot just ahead of the fill.
+                      Positioned(
+                        key: const Key('progress-mascot'),
+                        left: (43 + _progress.value * waveWidth - 19) * scale,
+                        top: 7 * scale,
+                        width: 59 * scale,
+                        height: 46 * scale,
+                        child: Image.asset(
+                          'assets/images/pink_mascot.png',
+                          fit: BoxFit.cover,
+                          excludeFromSemantics: true,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
-            ),
+              // Figma `468:3701` — 5x10 chevron in a 48dp tap target.
+              Positioned(
+                left: 0,
+                top: 0,
+                width: 48,
+                height: 48,
+                child: Semantics(
+                  button: true,
+                  label: widget.backSemanticsLabel,
+                  child: IconButton(
+                    onPressed: widget.onBack,
+                    padding: const EdgeInsets.only(top: 14),
+                    icon: SvgPicture.asset(
+                      'assets/images/figma_back_arrow.svg',
+                      width: 7.5 * scale,
+                      height: 12.5 * scale,
+                    ),
+                  ),
+                ),
+              ),
+              Positioned(
+                right: 22 * scale,
+                top: 18 * scale,
+                width: 44 * scale,
+                height: 24 * scale,
+                child: FadeTransition(
+                  opacity: _counterOpacity,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerRight,
+                    child: _buildCounter(),
+                  ),
+                ),
+              ),
+            ],
           ),
-          const SizedBox(width: 8),
-          FadeTransition(
-            opacity: _counterOpacity,
-            child: SizedBox(width: 28, child: _buildCounter()),
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 }

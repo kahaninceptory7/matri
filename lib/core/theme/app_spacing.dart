@@ -22,5 +22,5 @@ abstract final class AppSpacing {
   static const double stepInset = 33;
 
   /// Vertical gap between the optional option cards.
-  static const double optionGap = 12;
+  static const double optionGap = 20;
 }

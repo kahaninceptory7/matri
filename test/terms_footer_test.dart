@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -44,10 +45,25 @@ void main() {
     expect(l10n.termsPrefix, endsWith('\n'));
   }
 
-  testWidgets('mobile number footer has the two-line wording',
+  testWidgets('mobile number footer has a tappable Get Help link',
       (WidgetTester tester) async {
     await pumpScreen(tester, const MobileNumberScreen());
-    expectTwoLineFooter(tester);
+    expect(find.byType(TermsFooter), findsNothing);
+    expect(
+      find.text('${l10n.havingTrouble}${l10n.getHelp}'),
+      findsOneWidget,
+    );
+    final RichText footerText = tester.widget<RichText>(
+      find.byWidgetPredicate(
+        (Widget widget) =>
+            widget is RichText &&
+            widget.text.toPlainText().contains(l10n.havingTrouble),
+      ),
+    );
+    final TextSpan root = footerText.text as TextSpan;
+    final TextSpan link = (root.children!.single as TextSpan).children!.last as TextSpan;
+    expect(link.text, l10n.getHelp);
+    expect(link.recognizer, isA<TapGestureRecognizer>());
   });
 
   testWidgets('verification screen uses the same two-line footer',
