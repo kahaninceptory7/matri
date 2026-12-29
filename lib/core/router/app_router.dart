@@ -1,4 +1,4 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/onboarding/presentation/screens/about_you_screen.dart';
@@ -12,7 +12,6 @@ import '../../features/onboarding/presentation/screens/question_two_screen.dart'
 import '../../features/onboarding/presentation/screens/splash_screen.dart';
 import '../../features/onboarding/presentation/screens/welcome_screen.dart';
 import 'app_routes.dart';
-import 'app_slide_page.dart';
 import 'onboarding_route_observer.dart';
 
 /// One route per onboarding screen, in flow order.
@@ -25,54 +24,48 @@ GoRouter createAppRouter() => GoRouter(
       routes: <RouteBase>[
         GoRoute(
           path: AppRoutes.splash,
-          pageBuilder: (_, state) => _slidePage(state, const SplashScreen()),
+          pageBuilder: (_, state) => _page(state, const SplashScreen()),
         ),
         GoRoute(
           path: AppRoutes.welcome,
-          pageBuilder: (_, state) => _slidePage(state, const WelcomeScreen()),
+          pageBuilder: (_, state) => _page(state, const WelcomeScreen()),
         ),
         GoRoute(
           path: AppRoutes.loginRegister,
-          pageBuilder: (_, state) =>
-              _slidePage(state, const LoginRegisterScreen()),
+          pageBuilder: (_, state) => _page(state, const LoginRegisterScreen()),
         ),
         GoRoute(
           path: AppRoutes.mobileNumber,
-          pageBuilder: (_, state) =>
-              _slidePage(state, const MobileNumberScreen()),
+          pageBuilder: (_, state) => _page(state, const MobileNumberScreen()),
         ),
         GoRoute(
           path: AppRoutes.otp,
-          pageBuilder: (_, state) => _slidePage(state, const OtpScreen()),
+          pageBuilder: (_, state) => _page(state, const OtpScreen()),
         ),
         GoRoute(
           path: AppRoutes.aboutYou,
-          pageBuilder: (_, state) => _slidePage(state, const AboutYouScreen()),
+          pageBuilder: (_, state) => _page(state, const AboutYouScreen()),
         ),
         GoRoute(
           path: AppRoutes.periodPain,
-          pageBuilder: (_, state) =>
-              _slidePage(state, const PeriodPainScreen()),
+          pageBuilder: (_, state) => _page(state, const PeriodPainScreen()),
         ),
         GoRoute(
           path: AppRoutes.questionOne,
-          pageBuilder: (_, state) =>
-              _slidePage(state, const QuestionOneScreen()),
+          pageBuilder: (_, state) => _page(state, const QuestionOneScreen()),
         ),
         GoRoute(
           path: AppRoutes.questionTwo,
-          pageBuilder: (_, state) =>
-              _slidePage(state, const QuestionTwoScreen()),
+          pageBuilder: (_, state) => _page(state, const QuestionTwoScreen()),
         ),
         GoRoute(
           path: AppRoutes.questionThree,
-          pageBuilder: (_, state) =>
-              _slidePage(state, const QuestionThreeScreen()),
+          pageBuilder: (_, state) => _page(state, const QuestionThreeScreen()),
         ),
       ],
     );
 
-Page<void> _slidePage(GoRouterState state, Widget child) => AppSlidePage<void>(
+Page<void> _page(GoRouterState state, Widget child) => MaterialPage<void>(
       key: state.pageKey,
       name: state.uri.path,
       child: child,
