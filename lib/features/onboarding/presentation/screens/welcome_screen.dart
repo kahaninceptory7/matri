@@ -78,7 +78,7 @@ class WelcomeScreen extends StatelessWidget {
                                   ),
                                 ),
                               ),
-                              SizedBox(height: s(16)),
+                              SizedBox(height: s(32)),
                               SizedBox(
                                 width: s(345),
                                 child: LavenderButton(

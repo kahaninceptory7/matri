@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 
-/// Continuous slider with Figma's pill track, thumb and tick dots.
+/// Figma slider with a pill track, tick dots and a thumb that snaps to ticks.
 ///
-/// Unlike Material [Slider] it has no value bubble and never snaps; the callers
-/// keep the displayed label fixed.
+/// Unlike Material [Slider] it has no value bubble; callers map the integer
+/// tick value in `0..max` (with `max == tickCount - 1`) to a level label.
 class LevelSlider extends StatelessWidget {
   const LevelSlider({
     required this.value,
@@ -31,14 +31,15 @@ class LevelSlider extends StatelessWidget {
 
   void _update(double dx, double width) {
     final double usable = width - _thumbRadius * 2;
-    if (usable <= 0) return;
+    if (usable <= 0 || max <= 0) return;
     final double fraction = ((dx - _thumbRadius) / usable).clamp(0.0, 1.0);
-    onChanged(fraction * max);
+    final double next = (fraction * max).roundToDouble();
+    if (next != value) onChanged(next);
   }
 
   @override
   Widget build(BuildContext context) {
-    final double step = max / 10;
+    final double step = tickCount > 1 ? max / (tickCount - 1) : max;
     final double increased = (value + step).clamp(0.0, max);
     final double decreased = (value - step).clamp(0.0, max);
     String percent(double v) => '${max <= 0 ? 0 : (v / max * 100).round()}%';
@@ -48,8 +49,12 @@ class LevelSlider extends StatelessWidget {
       value: percent(value),
       increasedValue: percent(increased),
       decreasedValue: percent(decreased),
-      onIncrease: () => onChanged(increased),
-      onDecrease: () => onChanged(decreased),
+      onIncrease: () {
+        if (increased != value) onChanged(increased);
+      },
+      onDecrease: () {
+        if (decreased != value) onChanged(decreased);
+      },
       child: LayoutBuilder(
         builder: (BuildContext context, BoxConstraints constraints) {
           final double width = constraints.maxWidth;
@@ -87,12 +92,12 @@ class _LevelSliderPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     const double thumbRadius = LevelSlider._thumbRadius;
     final double centerY = size.height / 2;
-    final double left = thumbRadius;
+    const double left = thumbRadius;
     final double right = size.width - thumbRadius;
     if (right <= left) return;
 
     final RRect track = RRect.fromRectAndRadius(
-      Rect.fromLTRB(left, centerY - 4, right, centerY + 4),
+      Rect.fromLTRB(0, centerY - 4, size.width, centerY + 4),
       const Radius.circular(4),
     );
     canvas.drawRRect(track, Paint()..color = AppColors.white);
@@ -101,7 +106,7 @@ class _LevelSliderPainter extends CustomPainter {
     canvas.save();
     canvas.clipRRect(track);
     canvas.drawRect(
-      Rect.fromLTRB(left, centerY - 4, thumbX, centerY + 4),
+      Rect.fromLTRB(0, centerY - 4, thumbX, centerY + 4),
       Paint()..color = AppColors.brand,
     );
     canvas.restore();
@@ -115,8 +120,8 @@ class _LevelSliderPainter extends CustomPainter {
         2,
         Paint()
           ..color = tickFraction <= fraction + 1e-6
-              ? AppColors.white
-              : AppColors.lavender200,
+              ? AppColors.lavender100
+              : AppColors.brand,
       );
     }
 

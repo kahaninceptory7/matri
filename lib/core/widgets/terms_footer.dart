@@ -1,7 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
-import '../theme/app_colors.dart';
 import '../theme/app_typography.dart';
 
 /// "By continuing you are agreeing with" on one line, then the linked
@@ -17,7 +16,6 @@ class TermsFooter extends StatelessWidget {
   static final TextStyle defaultLinkStyle = AppTypography.termsLink14.copyWith(
     fontFamily: AppTypography.poppins,
     fontWeight: FontWeight.w700,
-    color: AppColors.black,
   );
 
   const TermsFooter({

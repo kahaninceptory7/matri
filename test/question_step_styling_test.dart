@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matri/core/theme/app_colors.dart';
 import 'package:matri/core/theme/app_radii.dart';
 import 'package:matri/core/theme/app_theme.dart';
 import 'package:matri/core/widgets/lavender_button.dart';
 import 'package:matri/core/widgets/selectable_option_card.dart';
+import 'package:matri/features/onboarding/domain/onboarding_options.dart';
 import 'package:matri/features/onboarding/presentation/screens/question_one_screen.dart';
 import 'package:matri/features/onboarding/presentation/screens/question_three_screen.dart';
 import 'package:matri/features/onboarding/presentation/screens/question_two_screen.dart';
@@ -88,6 +90,66 @@ void main() {
     expect(icon.width, 47);
     expect(icon.height, 47);
     expect(icon.fit, BoxFit.contain);
+  });
+
+  testWidgets('question screens show their option icons',
+      (WidgetTester tester) async {
+    final Map<Widget, List<String>> assetsByScreen = <Widget, List<String>>{
+      const QuestionOneScreen(): OnboardingOptions.symptoms
+          .map((o) => o.iconAsset)
+          .toList(),
+      const QuestionTwoScreen(): OnboardingOptions.medications
+          .map((o) => o.iconAsset)
+          .toList(),
+      const QuestionThreeScreen(): OnboardingOptions.conditions
+          .map((o) => o.iconAsset)
+          .toList(),
+    };
+
+    for (final MapEntry<Widget, List<String>> entry
+        in assetsByScreen.entries) {
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            theme: AppTheme.light,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: entry.key,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final List<SelectableOptionCard> cards =
+          tester.widgetList<SelectableOptionCard>(
+        find.byType(SelectableOptionCard),
+      ).toList();
+      expect(
+        cards.map((SelectableOptionCard c) => c.iconAsset).toList(),
+        entry.value,
+      );
+
+      for (final SelectableOptionCard card in cards) {
+        if (card.iconAsset.endsWith('.svg')) {
+          final SvgPicture icon = tester.widget<SvgPicture>(
+            find.descendant(
+              of: find.byWidget(card),
+              matching: find.byType(SvgPicture),
+            ),
+          );
+          expect(icon.width, 32);
+          expect(icon.height, 32);
+        } else {
+          expect(
+            find.descendant(
+              of: find.byWidget(card),
+              matching: find.byType(Image),
+            ),
+            findsOneWidget,
+          );
+        }
+      }
+    }
   });
 
   testWidgets('skip is a full-width 48px button and bypasses selection',

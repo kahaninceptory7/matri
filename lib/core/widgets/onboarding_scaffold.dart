@@ -16,9 +16,10 @@ class OnboardingScaffold extends StatelessWidget {
     this.footer,
     this.background,
     this.overlay,
-    this.horizontalPadding = AppSpacing.stepInset,
+    this.horizontalPadding = AppSpacing.xxl,
     this.headerPadding = EdgeInsets.zero,
-    this.footerHeight = 100,
+    this.footerHeight = 80,
+    this.scrollableBody = true,
     super.key,
   });
 
@@ -37,6 +38,10 @@ class OnboardingScaffold extends StatelessWidget {
   final Widget? overlay;
   final double horizontalPadding;
 
+  /// When `false`, [body] is placed directly in the [Expanded] slot without
+  /// the default outer [SingleChildScrollView] or [horizontalPadding].
+  final bool scrollableBody;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -53,14 +58,18 @@ class OnboardingScaffold extends StatelessWidget {
                       child: header,
                     ),
                   Expanded(
-                    child: Padding(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: horizontalPadding),
-                      child: SingleChildScrollView(
-                        padding: const EdgeInsets.only(top: 24, bottom: 16),
-                        child: body,
-                      ),
-                    ),
+                    child: scrollableBody
+                        ? Padding(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: horizontalPadding,
+                            ),
+                            child: SingleChildScrollView(
+                              padding:
+                                  const EdgeInsets.only(top: 24, bottom: 16),
+                              child: body,
+                            ),
+                          )
+                        : body,
                   ),
                   if (bottom != null)
                     Padding(

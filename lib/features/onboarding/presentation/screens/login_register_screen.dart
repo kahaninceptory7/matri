@@ -37,7 +37,7 @@ class LoginRegisterScreen extends StatelessWidget {
 
                     return SingleChildScrollView(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: AppSpacing.introInset,
+                        horizontal: AppSpacing.xxl,
                       ),
                       child: ConstrainedBox(
                         constraints:
@@ -99,9 +99,9 @@ class LoginRegisterScreen extends StatelessWidget {
               ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.introInset,
+                  AppSpacing.xxl,
                   AppSpacing.lg,
-                  AppSpacing.introInset,
+                  AppSpacing.xxl,
                   AppSpacing.xxl,
                 ),
                 child: PrimaryButton(

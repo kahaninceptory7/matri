@@ -11,6 +11,12 @@ class OnboardingState {
     this.email = '',
     this.fullName = '',
     this.dateOfBirth = '',
+    this.height = '',
+    this.weight = '',
+    this.periodStartDate = '',
+    this.periodEndDate = '',
+    this.crampsStartDate = '',
+    this.crampsEndDate = '',
     this.city = '',
     this.countryCode = 'IN',
     this.countryDialCode = '+91',
@@ -28,6 +34,12 @@ class OnboardingState {
   final String email;
   final String fullName;
   final String dateOfBirth;
+  final String height;
+  final String weight;
+  final String periodStartDate;
+  final String periodEndDate;
+  final String crampsStartDate;
+  final String crampsEndDate;
   final String city;
 
   /// ISO code of the country selected on the phone number screen.
@@ -55,6 +67,12 @@ class OnboardingState {
     String? email,
     String? fullName,
     String? dateOfBirth,
+    String? height,
+    String? weight,
+    String? periodStartDate,
+    String? periodEndDate,
+    String? crampsStartDate,
+    String? crampsEndDate,
     String? city,
     String? countryCode,
     String? countryDialCode,
@@ -69,6 +87,12 @@ class OnboardingState {
       email: email ?? this.email,
       fullName: fullName ?? this.fullName,
       dateOfBirth: dateOfBirth ?? this.dateOfBirth,
+      height: height ?? this.height,
+      weight: weight ?? this.weight,
+      periodStartDate: periodStartDate ?? this.periodStartDate,
+      periodEndDate: periodEndDate ?? this.periodEndDate,
+      crampsStartDate: crampsStartDate ?? this.crampsStartDate,
+      crampsEndDate: crampsEndDate ?? this.crampsEndDate,
       city: city ?? this.city,
       countryCode: countryCode ?? this.countryCode,
       countryDialCode: countryDialCode ?? this.countryDialCode,

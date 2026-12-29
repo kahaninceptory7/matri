@@ -13,6 +13,9 @@ class LavenderButton extends StatelessWidget {
     required this.onPressed,
     this.height = 48,
     this.radius = 30,
+    this.color,
+    this.fontWeight,
+    this.textColor,
     super.key,
   });
 
@@ -20,6 +23,11 @@ class LavenderButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final double height;
   final double radius;
+
+  /// Optional enabled-surface override; defaults to translucent `lavender200`.
+  final Color? color;
+  final FontWeight? fontWeight;
+  final Color? textColor;
 
   bool get _enabled => onPressed != null;
 
@@ -36,7 +44,9 @@ class LavenderButton extends StatelessWidget {
         child: DecoratedBox(
           decoration: BoxDecoration(
             borderRadius: radius,
-            color: _enabled ? AppColors.lavender200.withAlpha(0xB8) : null,
+            color: _enabled
+                ? (color ?? AppColors.lavender200.withAlpha(0xB8))
+                : null,
             gradient: _enabled
                 ? null
                 : const LinearGradient(
@@ -55,9 +65,10 @@ class LavenderButton extends StatelessWidget {
                   style: AppTypography.button16.copyWith(
                     fontSize: 16,
                     height: 32 / 16,
-                    fontWeight: FontWeight.w600,
-                    color:
-                        _enabled ? AppColors.neutral950 : AppColors.onDisabled,
+                    fontWeight: fontWeight ?? FontWeight.w600,
+                    color: _enabled
+                        ? (textColor ?? AppColors.neutral950)
+                        : AppColors.onDisabled,
                   ),
                 ),
               ),

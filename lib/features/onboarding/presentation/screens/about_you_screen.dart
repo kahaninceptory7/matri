@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/router/onboarding_navigation.dart';
@@ -8,19 +9,21 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_radii.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/widgets/height_picker_dialog.dart';
 import '../../../../core/widgets/labeled_text_field.dart';
 import '../../../../core/widgets/lavender_button.dart';
-import '../../../../core/widgets/onboarding_scaffold.dart';
 import '../../../../core/widgets/onboarding_progress_bar.dart';
+import '../../../../core/widgets/onboarding_scaffold.dart';
 import '../../../../core/widgets/terms_footer.dart';
+import '../../../../core/widgets/weight_picker_dialog.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../application/onboarding_notifier.dart';
 import '../../domain/onboarding_step.dart';
 
 /// Screen 3 — "Basic details" (step 3/7, Figma `468:3758`).
 ///
-/// Date of birth, height and weight are inert placeholders for now; their
-/// pickers arrive in the next iteration.
+/// Date of birth opens a calendar popup; height and weight are still inert
+/// placeholders until their pickers are implemented.
 class AboutYouScreen extends ConsumerStatefulWidget {
   const AboutYouScreen({super.key});
 
@@ -29,8 +32,11 @@ class AboutYouScreen extends ConsumerStatefulWidget {
 }
 
 class _AboutYouScreenState extends ConsumerState<AboutYouScreen> {
+  static final DateFormat _dobFormat = DateFormat('dd/MM/yyyy');
+
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _nameController = TextEditingController();
+  final TextEditingController _dobController = TextEditingController();
 
   @override
   void initState() {
@@ -38,41 +44,113 @@ class _AboutYouScreenState extends ConsumerState<AboutYouScreen> {
     final state = ref.read(onboardingProvider);
     _emailController.text = state.email;
     _nameController.text = state.fullName;
+    _dobController.text = state.dateOfBirth;
   }
 
   @override
   void dispose() {
     _emailController.dispose();
     _nameController.dispose();
+    _dobController.dispose();
     super.dispose();
+  }
+
+  bool _isPickingDob = false;
+  bool _isPickingHeight = false;
+  bool _isPickingWeight = false;
+
+  Future<void> _pickWeight() async {
+    if (_isPickingWeight) return;
+    _isPickingWeight = true;
+    try {
+      final AppLocalizations l10n = AppLocalizations.of(context);
+      final String current = ref.read(onboardingProvider).weight;
+      final String? picked = await showMatriWeightPicker(
+        context: context,
+        initialWeight: current,
+        title: l10n.weight,
+        confirmText: l10n.okLabel,
+        cancelText: l10n.cancelLabel,
+      );
+      if (!mounted || picked == null) return;
+      ref.read(onboardingProvider.notifier).setWeight(picked);
+    } finally {
+      _isPickingWeight = false;
+    }
+  }
+
+  Future<void> _pickHeight() async {
+    if (_isPickingHeight) return;
+    _isPickingHeight = true;
+    try {
+      final AppLocalizations l10n = AppLocalizations.of(context);
+      final String current = ref.read(onboardingProvider).height;
+      final String? picked = await showMatriHeightPicker(
+        context: context,
+        initialHeight: current,
+        title: l10n.height,
+        confirmText: l10n.okLabel,
+        cancelText: l10n.cancelLabel,
+      );
+      if (!mounted || picked == null) return;
+      ref.read(onboardingProvider.notifier).setHeight(picked);
+    } finally {
+      _isPickingHeight = false;
+    }
+  }
+
+  Future<void> _pickDateOfBirth() async {
+    // Outer GestureDetector and inner TextField can both fire for one tap.
+    if (_isPickingDob) return;
+    _isPickingDob = true;
+    try {
+      final AppLocalizations l10n = AppLocalizations.of(context);
+      final DateTime now = DateTime.now();
+      final DateTime today = DateTime(now.year, now.month, now.day);
+      final DateTime firstDate = DateTime(1900);
+
+      DateTime? saved;
+      final String currentDob = ref.read(onboardingProvider).dateOfBirth;
+      if (currentDob.isNotEmpty) {
+        try {
+          final DateTime parsed = _dobFormat.parseStrict(currentDob);
+          if (!parsed.isBefore(firstDate) && !parsed.isAfter(today)) {
+            saved = parsed;
+          }
+        } on FormatException {
+          // Ignore malformed stored values and open on today instead.
+        }
+      }
+
+      final DateTime? picked = await showDatePicker(
+        context: context,
+        initialDate: saved ?? today,
+        firstDate: firstDate,
+        lastDate: today,
+        confirmText: l10n.okLabel,
+        cancelText: l10n.cancelLabel,
+      );
+      if (!mounted || picked == null) return;
+
+      final String formatted = _dobFormat.format(picked);
+      _dobController.text = formatted;
+      ref.read(onboardingProvider.notifier).setDateOfBirth(formatted);
+    } finally {
+      _isPickingDob = false;
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
+    final String heightValue =
+        ref.watch(onboardingProvider.select((s) => s.height));
+    final String weightValue =
+        ref.watch(onboardingProvider.select((s) => s.weight));
 
     return OnboardingPopScope(
       child: OnboardingScaffold(
-        background: Builder(
-          builder: (BuildContext context) {
-            final double scale = MediaQuery.sizeOf(context).width / 393;
-            final double bottomInset = MediaQuery.viewPaddingOf(context).bottom;
-            return Positioned(
-              left: 12 * scale,
-              right: 12 * scale,
-              top: 161 * scale,
-              bottom: -bottomInset,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: AppColors.surfaceLavender,
-                  borderRadius: AppRadii.fieldAll,
-                  border: Border.all(color: AppColors.surfaceBorder),
-                ),
-              ),
-            );
-          },
-        ),
-        horizontalPadding: AppSpacing.aboutInset,
+        scrollableBody: false,
         header: OnboardingProgressBar(
           step: OnboardingSteps.aboutYou,
           totalSteps: OnboardingSteps.total,
@@ -84,135 +162,184 @@ class _AboutYouScreenState extends ConsumerState<AboutYouScreen> {
           builder: (BuildContext context) {
             final double scale = MediaQuery.sizeOf(context).width / 393;
             double s(double v) => v * scale;
-            final TextStyle label20 = AppTypography.fieldLabel20.copyWith(
-              fontFamily: AppTypography.poppins,
-              fontSize: 20 * scale,
-            );
-            final TextStyle placeholder16 = AppTypography.fieldValue16.copyWith(
-              fontFamily: AppTypography.poppins,
-              fontSize: 16 * scale,
+            TextStyle label16 = AppTypography.fieldLabel16;
+            final TextStyle placeholder16 = AppTypography.fieldValue14.copyWith(
               color: AppColors.placeholder,
             );
 
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(height: s(17)),
-                Transform.translate(
-                  offset: Offset(-s(6), 0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l10n.aboutYouTitle,
-                        maxLines: 1,
-                        style: AppTypography.heading24.copyWith(
-                          fontFamily: AppTypography.poppins,
-                          fontSize: 24 * scale,
+            return Padding(
+              padding: const EdgeInsets.only(top: 24, bottom: 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: AppSpacing.xxl - s(6),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n.aboutYouTitle,
+                          maxLines: 1,
+                          style: AppTypography.heading18.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        Text(
+                          l10n.aboutYouSubtitle,
+                          maxLines: 1,
+                          style: AppTypography.subtitle14.copyWith(
+                            fontFamily: AppTypography.poppins,
+                            fontSize: 14,
+                            fontStyle: FontStyle.italic,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(height: s(20)),
+                  Flexible(
+                    child: Container(
+                      margin: EdgeInsets.symmetric(horizontal: s(20)),
+                      decoration: BoxDecoration(
+                        color: AppColors.surfaceLavender,
+                        borderRadius: AppRadii.fieldAll,
+                        border: Border.all(color: AppColors.surfaceBorder),
+                      ),
+                      clipBehavior: Clip.antiAlias,
+                      child: SingleChildScrollView(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 16 * scale,
+                          vertical: 20 * scale,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            LabeledTextField(
+                              label: l10n.emailAddress,
+                              hint: l10n.emailHint,
+                              semanticsLabel: l10n.emailAddress,
+                              controller: _emailController,
+                              keyboardType: TextInputType.emailAddress,
+                              padding: EdgeInsets.fromLTRB(s(17), 0, s(14), 0),
+                              onChanged: (String value) => ref
+                                  .read(onboardingProvider.notifier)
+                                  .setEmail(value),
+                              suffix: Image.asset(
+                                'assets/images/ic_google.png',
+                                width: s(20),
+                                height: s(20),
+                                excludeFromSemantics: true,
+                              ),
+                            ),
+                            SizedBox(height: s(18)),
+                            LabeledTextField(
+                              label: l10n.fullName,
+                              hint: l10n.fullNameHint,
+                              semanticsLabel: l10n.fullName,
+                              controller: _nameController,
+                              padding: EdgeInsets.symmetric(horizontal: s(20)),
+                              onChanged: (String value) => ref
+                                  .read(onboardingProvider.notifier)
+                                  .setFullName(value),
+                            ),
+                            SizedBox(height: s(18)),
+                            GestureDetector(
+                              behavior: HitTestBehavior.translucent,
+                              onTap: _pickDateOfBirth,
+                              child: LabeledTextField(
+                                key: const Key('dob-field'),
+                                label: l10n.dateOfBirth,
+                                hint: l10n.dateOfBirthHint,
+                                semanticsLabel: l10n.dateOfBirth,
+                                controller: _dobController,
+                                readOnly: true,
+                                semanticsButton: true,
+                                onTap: _pickDateOfBirth,
+                                labelStyle: label16,
+                                height: s(50),
+                                padding: EdgeInsets.fromLTRB(
+                                    s(19), 0, s(14), 0),
+                                suffix: Image.asset(
+                                  'assets/images/ic_calendar.png',
+                                  width: s(19),
+                                  height: s(20),
+                                  excludeFromSemantics: true,
+                                ),
+                              ),
+                            ),
+                            SizedBox(height: s(18)),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Text(l10n.height, style: label16),
+                                ),
+                                SizedBox(width: s(9)),
+                                Expanded(
+                                  child: Text(l10n.weight, style: label16),
+                                ),
+                              ],
+                            ),
+                            SizedBox(height: s(10)),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: _StaticField(
+                                    key: const Key('height-field'),
+                                    text: heightValue.isEmpty
+                                        ? l10n.heightPlaceholder
+                                        : heightValue,
+                                    style: heightValue.isEmpty
+                                        ? placeholder16
+                                        : AppTypography.fieldValue14.copyWith(
+                                            color: AppColors.black,
+                                          ),
+                                    height: s(48),
+                                    semanticsLabel: l10n.height,
+                                    onTap: _pickHeight,
+                                  ),
+                                ),
+                                SizedBox(width: s(9)),
+                                Expanded(
+                                  child: _StaticField(
+                                    key: const Key('weight-field'),
+                                    text: weightValue.isEmpty
+                                        ? l10n.weightPlaceholder
+                                        : weightValue,
+                                    style: weightValue.isEmpty
+                                        ? placeholder16
+                                        : AppTypography.fieldValue14.copyWith(
+                                            color: AppColors.black,
+                                          ),
+                                    height: s(48),
+                                    semanticsLabel: l10n.weight,
+                                    onTap: _pickWeight,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
                         ),
                       ),
-                      Text(
-                        l10n.aboutYouSubtitle,
-                        maxLines: 1,
-                        style: AppTypography.subtitle14.copyWith(
-                          fontFamily: AppTypography.poppins,
-                          fontSize: 14 * scale,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(height: s(41)),
-                LabeledTextField(
-                  label: l10n.emailAddress,
-                  hint: l10n.emailHint,
-                  semanticsLabel: l10n.emailAddress,
-                  controller: _emailController,
-                  keyboardType: TextInputType.emailAddress,
-                  height: s(50),
-                  padding: EdgeInsets.fromLTRB(s(17), 0, s(14), 0),
-                  onChanged: (String value) =>
-                      ref.read(onboardingProvider.notifier).setEmail(value),
-                  suffix: Image.asset(
-                    'assets/images/ic_google.png',
-                    width: s(20),
-                    height: s(20),
-                    excludeFromSemantics: true,
-                  ),
-                ),
-                SizedBox(height: s(18)),
-                LabeledTextField(
-                  label: l10n.fullName,
-                  hint: l10n.fullNameHint,
-                  semanticsLabel: l10n.fullName,
-                  controller: _nameController,
-                  labelStyle: label20,
-                  height: s(48),
-                  padding: EdgeInsets.symmetric(horizontal: s(20)),
-                  onChanged: (String value) =>
-                      ref.read(onboardingProvider.notifier).setFullName(value),
-                ),
-                SizedBox(height: s(15)),
-                Text(l10n.dateOfBirth, style: label20),
-                SizedBox(height: s(10)),
-                _StaticField(
-                  text: l10n.dateOfBirthHint,
-                  style: placeholder16,
-                  height: s(48),
-                  padding: EdgeInsets.fromLTRB(s(19), 0, s(14), 0),
-                  suffix: Image.asset(
-                    'assets/images/ic_calendar.png',
-                    width: s(19),
-                    height: s(20),
-                    excludeFromSemantics: true,
-                  ),
-                ),
-                SizedBox(height: s(14)),
-                Row(
-                  children: [
-                    Expanded(child: Text(l10n.height, style: label20)),
-                    SizedBox(width: s(9)),
-                    Expanded(child: Text(l10n.weight, style: label20)),
-                  ],
-                ),
-                SizedBox(height: s(5)),
-                Row(
-                  children: [
-                    Expanded(
-                      child: _StaticField(
-                        text: l10n.heightPlaceholder,
-                        style: placeholder16,
-                        height: s(48),
-                      ),
                     ),
-                    SizedBox(width: s(9)),
-                    Expanded(
-                      child: _StaticField(
-                        text: l10n.weightPlaceholder,
-                        style: placeholder16,
-                        height: s(48),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
+                  ),
+                ],
+              ),
             );
           },
         ),
-        bottom: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 5),
-          child: LavenderButton(
-            height: 48,
-            radius: 26,
-            label: l10n.continueLabel,
-            onPressed: () => context.push(AppRoutes.periodPain),
-          ),
+        bottom:  LavenderButton(
+          radius: 26,
+          label: l10n.continueLabel,
+          onPressed: () => context.push(AppRoutes.periodPain),
         ),
         footer: TermsFooter(
-          prefix: l10n.termsPrefix,
-          termsLabel: l10n.termsOfUse,
-          middle: l10n.termsMiddle,
-          privacyLabel: l10n.privacyPolicy,
+          prefix: "",
+          termsLabel: "",
+          middle: "",
+          privacyLabel: "",
           onTermsTap: () {},
           onPrivacyTap: () {},
         ),
@@ -221,53 +348,48 @@ class _AboutYouScreenState extends ConsumerState<AboutYouScreen> {
   }
 }
 
-/// Inert outlined placeholder used by the date, height and weight fields until
-/// their pickers are implemented in the next iteration.
+/// Outlined interactive value box used by the height and weight fields.
 class _StaticField extends StatelessWidget {
   const _StaticField({
     required this.text,
     required this.style,
     required this.height,
-    this.padding = EdgeInsets.zero,
-    this.suffix,
+    this.semanticsLabel,
+    this.onTap,
     super.key,
   });
 
   final String text;
   final TextStyle style;
   final double height;
-  final EdgeInsetsGeometry padding;
-  final Widget? suffix;
+  final String? semanticsLabel;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    final Widget box = Container(
       height: height,
+      alignment: Alignment.center,
+      padding: const EdgeInsets.symmetric(horizontal: 8),
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: AppRadii.fieldAll,
         border: Border.all(color: AppColors.lavender200),
       ),
-      padding: padding,
-      child: suffix == null
-          ? FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(text, style: style),
-            )
-          : Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    text,
-                    style: style,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-                const SizedBox(width: 8),
-                suffix!,
-              ],
-            ),
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(text, style: style),
+      ),
+    );
+    if (onTap == null) return box;
+    return Semantics(
+      button: true,
+      label: semanticsLabel,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: AppRadii.fieldAll,
+        child: box,
+      ),
     );
   }
 }

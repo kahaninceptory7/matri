@@ -43,6 +43,14 @@ abstract final class AppTypography {
     color: AppColors.neutral950,
   );
 
+  /// Step headings — 24 / 28 bold.
+  static const TextStyle heading18 = TextStyle(
+    fontSize: 18,
+    fontWeight: FontWeight.w700,
+    height: 24 / 20,
+    color: AppColors.neutral950,
+  );
+
   /// Question-step headings (5/7, 6/7, 7/7) — 20 / 24 semibold in Figma.
   static const TextStyle questionTitle20 = TextStyle(
     fontSize: 20,
@@ -109,7 +117,7 @@ abstract final class AppTypography {
   /// Email label (16 / 20 in Figma).
   static const TextStyle fieldLabel16 = TextStyle(
     fontSize: 16,
-    fontWeight: FontWeight.w400,
+    fontWeight: FontWeight.w500,
     height: 20 / 16,
     color: AppColors.black,
   );
@@ -130,10 +138,18 @@ abstract final class AppTypography {
     color: AppColors.black,
   );
 
+  /// Text inside the email field — 14 / 21 regular.
+  static const TextStyle fieldValue14 = TextStyle(
+    fontSize: 14,
+    fontWeight: FontWeight.w400,
+    height: 21 / 16,
+    color: AppColors.black,
+  );
+
   /// Selectable option card label — 16 / 24 regular.
   static const TextStyle optionLabel = TextStyle(
     fontSize: 16,
-    fontWeight: FontWeight.w400,
+    fontWeight: FontWeight.w500,
     height: 24 / 16,
     color: AppColors.neutral600,
   );
@@ -141,15 +157,15 @@ abstract final class AppTypography {
   /// Progress counter `5/8` — 16 regular at 50% black.
   static const TextStyle progressLabel = TextStyle(
     fontSize: 16,
-    fontWeight: FontWeight.w400,
+    fontWeight: FontWeight.w600,
     height: 24 / 16,
-    color: AppColors.hint,
+    color: AppColors.black,
   );
 
   /// Digit inside an OTP box.
   static const TextStyle otpDigit = TextStyle(
-    fontSize: 20,
-    fontWeight: FontWeight.w700,
+    fontSize: 16,
+    fontWeight: FontWeight.w600,
     height: 27 / 20,
     color: AppColors.neutral950,
   );

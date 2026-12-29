@@ -33,6 +33,10 @@ abstract final class AppTheme {
         backgroundColor: AppColors.white,
         headerBackgroundColor: AppColors.brand,
         headerForegroundColor: AppColors.onBrand,
+        rangePickerBackgroundColor: AppColors.white,
+        rangePickerHeaderBackgroundColor: AppColors.brand,
+        rangePickerHeaderForegroundColor: AppColors.onBrand,
+        rangeSelectionBackgroundColor: AppColors.lavender100,
       ),
     );
   }

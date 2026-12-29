@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/onboarding/application/onboarding_notifier.dart';
 import '../../features/onboarding/domain/onboarding_step.dart';
-import '../widgets/pop_scope.dart';
 import 'app_routes.dart';
 
 /// The one back handler shared by every in-app arrow and by system back.

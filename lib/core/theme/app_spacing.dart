@@ -10,17 +10,10 @@ abstract final class AppSpacing {
   static const double xxxl = 28;
   static const double xl4 = 32;
   static const double xl5 = 36;
+  static const double xl6 = 40;
+  static const double xl7 = 44;
   static const double xl8 = 48;
 
-  /// Welcome / login-register content inset (345 wide content).
-  static const double introInset = 24;
-
-  /// About You content inset (337 wide content).
-  static const double aboutInset = 28;
-
-  /// Mobile number / OTP / question screens content inset (327 wide content).
-  static const double stepInset = 33;
-
   /// Vertical gap between the optional option cards.
-  static const double optionGap = 20;
+  static const double optionGap = 12;
 }

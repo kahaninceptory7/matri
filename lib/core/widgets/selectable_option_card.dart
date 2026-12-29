@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_radii.dart';
 import '../theme/app_typography.dart';
 
 /// One multi-select pill card from the question screens (Figma 62 high).
-///
-/// The icon is kept as the empty lavender placeholder disc until final
-/// artwork is supplied.
 class SelectableOptionCard extends StatelessWidget {
   const SelectableOptionCard({
     required this.label,
@@ -29,7 +27,7 @@ class SelectableOptionCard extends StatelessWidget {
       selected: selected,
       label: label,
       child: SizedBox(
-        height: 62,
+        height: 58,
         child: Material(
           color: selected ? AppColors.lavender100 : AppColors.white,
           borderRadius: AppRadii.optionCardAll,
@@ -40,14 +38,12 @@ class SelectableOptionCard extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: AppRadii.optionCardAll,
                 border: Border.all(
-                  color: selected
-                      ? AppColors.optionSelectedBorder
-                      : AppColors.optionBorder,
-                  width: selected ? 1.5 : 1,
+                  color: AppColors.optionBorder,
+                  width: 1,
                 ),
               ),
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12),
+                padding: const EdgeInsets.symmetric(horizontal: 8),
                 child: Row(
                   children: [
                     // Figma draws the lavender disc and the icon as separate
@@ -70,18 +66,26 @@ class SelectableOptionCard extends StatelessWidget {
                                 width: 24,
                                 height: 24,
                               )
-                            : Image.asset(
-                                iconAsset,
-                                key: const Key('option-avatar-icon'),
-                                width: 47,
-                                height: 47,
-                                fit: BoxFit.contain,
-                                filterQuality: FilterQuality.medium,
-                                excludeFromSemantics: true,
-                              ),
+                            : iconAsset.endsWith('.svg')
+                                ? SvgPicture.asset(
+                                    iconAsset,
+                                    key: const Key('option-avatar-icon'),
+                                    width: 32,
+                                    height: 32,
+                                    excludeFromSemantics: true,
+                                  )
+                                : Image.asset(
+                                    iconAsset,
+                                    key: const Key('option-avatar-icon'),
+                                    width: 47,
+                                    height: 47,
+                                    fit: BoxFit.contain,
+                                    filterQuality: FilterQuality.medium,
+                                    excludeFromSemantics: true,
+                                  ),
                       ),
                     ),
-                    const SizedBox(width: 20),
+                    const SizedBox(width: 12),
                     Expanded(
                       child: Text(
                         label,

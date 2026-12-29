@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 import 'package:matri/core/router/app_router.dart';
 import 'package:matri/core/router/app_routes.dart';
 import 'package:matri/core/theme/app_theme.dart';
-import 'package:matri/core/widgets/pop_scope.dart';
 import 'package:matri/features/onboarding/application/onboarding_notifier.dart';
 import 'package:matri/features/onboarding/application/onboarding_state.dart';
 import 'package:matri/features/onboarding/domain/onboarding_step.dart';

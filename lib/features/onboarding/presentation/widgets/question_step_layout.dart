@@ -7,8 +7,8 @@ import '../../../../core/theme/app_radii.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/lavender_button.dart';
-import '../../../../core/widgets/onboarding_scaffold.dart';
 import '../../../../core/widgets/onboarding_progress_bar.dart';
+import '../../../../core/widgets/onboarding_scaffold.dart';
 import '../../../../core/widgets/selectable_option_card.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../domain/onboarding_option.dart';
@@ -41,7 +41,6 @@ class QuestionStepLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
-
     return OnboardingPopScope(
       child: OnboardingScaffold(
         header: OnboardingProgressBar(
@@ -54,9 +53,9 @@ class QuestionStepLayout extends StatelessWidget {
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SizedBox(height: AppSpacing.md),
-            Text(title, style: AppTypography.questionTitle20),
-            const SizedBox(height: AppSpacing.xl4),
+            //const SizedBox(height: AppSpacing.md),
+            Text(title, style: AppTypography.heading18),
+            const SizedBox(height: AppSpacing.xl7),
             for (int i = 0; i < options.length; i++) ...[
               if (i > 0) const SizedBox(height: AppSpacing.optionGap),
               SelectableOptionCard(
@@ -68,13 +67,17 @@ class QuestionStepLayout extends StatelessWidget {
             ],
           ],
         ),
-        bottom: LavenderButton(
-          label: l10n.continueLabel,
-          onPressed: selected.isEmpty ? null : onContinue,
+        bottom: Column(
+          children: [
+            LavenderButton(
+              label: l10n.continueLabel,
+              onPressed: selected.isEmpty ? null : onContinue,
+            ),
+            const SizedBox(height: 8),
+            _SkipButton(label: l10n.skipLabel, onPressed: onSkip!),
+            const SizedBox(height: 24)
+          ],
         ),
-        footer: onSkip == null
-            ? null
-            : _SkipButton(label: l10n.skipLabel, onPressed: onSkip!),
       ),
     );
   }
@@ -100,14 +103,14 @@ class _SkipButton extends StatelessWidget {
       width: double.infinity,
       child: Material(
         color: Colors.transparent,
-        borderRadius: AppRadii.lgAll,
+        borderRadius: AppRadii.pillAll,
         child: InkWell(
-          borderRadius: AppRadii.lgAll,
+          borderRadius: AppRadii.pillAll,
           onTap: onPressed,
           child: Center(
             child: Text(
               label,
-              style: AppTypography.button16.copyWith(color: AppColors.black),
+              style: AppTypography.button16.copyWith(color: AppColors.neutral600),
             ),
           ),
         ),

@@ -29,6 +29,16 @@ class OnboardingNotifier extends Notifier<OnboardingState> {
   void setDateOfBirth(String value) =>
       state = state.copyWith(dateOfBirth: value);
 
+  void setHeight(String value) => state = state.copyWith(height: value);
+
+  void setWeight(String value) => state = state.copyWith(weight: value);
+
+  void setPeriodDateRange(String start, String end) =>
+      state = state.copyWith(periodStartDate: start, periodEndDate: end);
+
+  void setCrampsDateRange(String start, String end) =>
+      state = state.copyWith(crampsStartDate: start, crampsEndDate: end);
+
   void setCity(String value) => state = state.copyWith(city: value);
 
   void setCountryCode(String value) =>

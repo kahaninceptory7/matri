@@ -12,8 +12,8 @@ import '../../../../core/theme/app_radii.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/lavender_button.dart';
-import '../../../../core/widgets/onboarding_scaffold.dart';
 import '../../../../core/widgets/onboarding_progress_bar.dart';
+import '../../../../core/widgets/onboarding_scaffold.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../application/onboarding_notifier.dart';
 import '../../application/onboarding_state.dart';
@@ -216,7 +216,10 @@ class _PhoneNumberField extends StatelessWidget {
   Widget build(BuildContext context) {
     const OutlineInputBorder outline = OutlineInputBorder(
       borderRadius: AppRadii.fieldAll,
-      borderSide: BorderSide(color: AppColors.neutral500),
+      borderSide: BorderSide(
+        color: AppColors.lavender200,
+        width: 1,
+      ),
     );
 
     return Semantics(

@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import 'app_routes.dart';
@@ -13,6 +14,7 @@ const Set<String> _stepPaths = <String>{
   AppRoutes.mobileNumber,
   AppRoutes.otp,
   AppRoutes.aboutYou,
+  AppRoutes.periodPain,
   AppRoutes.questionOne,
   AppRoutes.questionTwo,
   AppRoutes.questionThree,
@@ -24,6 +26,7 @@ class OnboardingRouteObserver extends NavigatorObserver {
   void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {
     if (_isStep(route.settings.name)) {
       activeStepPath.value = route.settings.name;
+      _dismissKeyboardIfNeeded(activeStepPath.value);
     }
   }
 
@@ -32,8 +35,20 @@ class OnboardingRouteObserver extends NavigatorObserver {
     if (_isStep(route.settings.name)) {
       final String? previous = previousRoute?.settings.name;
       activeStepPath.value = _isStep(previous) ? previous : null;
+      _dismissKeyboardIfNeeded(activeStepPath.value);
     }
   }
 
   static bool _isStep(String? path) => path != null && _stepPaths.contains(path);
+
+  void _dismissKeyboardIfNeeded(String? path) {
+    if (path != AppRoutes.mobileNumber && path != AppRoutes.otp) return;
+    // After the frame so Flutter's modal-route FocusScope restore loses first.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final NavigatorState? nav = navigator;
+      if (nav == null || !nav.mounted) return;
+      FocusScope.of(nav.context).unfocus();
+      SystemChannels.textInput.invokeMethod<void>('TextInput.hide');
+    });
+  }
 }

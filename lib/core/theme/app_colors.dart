@@ -52,6 +52,21 @@ abstract final class AppColors {
   static const Color levelCardSurface = Color(0xFFF3EAFB);
   static const Color levelCardBorder = Color(0xFFE4D6F3);
 
+  /// Period date card fill (`#C294EC` at 32% in Figma `468:4106`).
+  static const Color dateCardSurface = Color(0x52C294EC);
+
+  /// Flow level card fill (`#F2E7FA` in Figma `468:4133`).
+  static const Color flowCardSurface = Color(0xFFF2E7FA);
+
+  /// Period/pain Continue button fill (`#DDCAF0` in Figma `468:4113`).
+  static const Color continueButtonSurface = Color(0xFFDDCAF0);
+
+  /// `Start Date` / `End Date` placeholder text (black at 80% in Figma).
+  static const Color dateValueHint = Color(0xCC000000);
+
+  /// `Flow level` label (`#615E64` in Figma `468:4163`).
+  static const Color flowLevelLabel = Color(0xFF615E64);
+
   // Disabled primary button gradient (Figma `Rectangle 76`).
   static const Color disabledStart = Color(0xFFB7B0B7);
   static const Color disabledEnd = Color(0xFF9B9B9B);

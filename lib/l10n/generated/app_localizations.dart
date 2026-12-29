@@ -268,7 +268,7 @@ abstract class AppLocalizations {
   /// No description provided for @heightPlaceholder.
   ///
   /// In en, this message translates to:
-  /// **'5ft 2in'**
+  /// **'ft  in'**
   String get heightPlaceholder;
 
   /// No description provided for @weight.
@@ -280,7 +280,7 @@ abstract class AppLocalizations {
   /// No description provided for @weightPlaceholder.
   ///
   /// In en, this message translates to:
-  /// **'132.2 Ib'**
+  /// **'lb'**
   String get weightPlaceholder;
 
   /// No description provided for @location.
@@ -376,19 +376,19 @@ abstract class AppLocalizations {
   /// No description provided for @periodPainTitle.
   ///
   /// In en, this message translates to:
-  /// **'When did your period and pain start and end?'**
+  /// **'What are your periods usually like?'**
   String get periodPainTitle;
 
   /// No description provided for @periodDateLabel.
   ///
   /// In en, this message translates to:
-  /// **'Select Period Date'**
+  /// **'When do you usually get your period?'**
   String get periodDateLabel;
 
   /// No description provided for @crampsDateLabel.
   ///
   /// In en, this message translates to:
-  /// **'Start Period Pain'**
+  /// **'When do you usually get cramps?'**
   String get crampsDateLabel;
 
   /// No description provided for @startDate.
@@ -439,10 +439,70 @@ abstract class AppLocalizations {
   /// **'Severe'**
   String get levelSevere;
 
+  /// No description provided for @flowVeryLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Very Light'**
+  String get flowVeryLight;
+
+  /// No description provided for @flowLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get flowLight;
+
+  /// No description provided for @flowMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get flowMedium;
+
+  /// No description provided for @flowHeavy.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy'**
+  String get flowHeavy;
+
+  /// No description provided for @flowVeryHeavy.
+  ///
+  /// In en, this message translates to:
+  /// **'Very Heavy'**
+  String get flowVeryHeavy;
+
+  /// No description provided for @painVeryMild.
+  ///
+  /// In en, this message translates to:
+  /// **'Very Mild'**
+  String get painVeryMild;
+
+  /// No description provided for @painMild.
+  ///
+  /// In en, this message translates to:
+  /// **'Mild'**
+  String get painMild;
+
+  /// No description provided for @painModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate'**
+  String get painModerate;
+
+  /// No description provided for @painSevere.
+  ///
+  /// In en, this message translates to:
+  /// **'Severe'**
+  String get painSevere;
+
+  /// No description provided for @painVerySevere.
+  ///
+  /// In en, this message translates to:
+  /// **'Very Severe'**
+  String get painVerySevere;
+
   /// No description provided for @periodPainNote.
   ///
   /// In en, this message translates to:
-  /// **'Don`t worry if you`re not sure-this can be updated anytime.'**
+  /// **'Don\'t worry if you\'re not sure - this can be updated anytime.'**
   String get periodPainNote;
 
   /// No description provided for @conditionsTitle.
@@ -492,6 +552,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back'**
   String get backButtonLabel;
+
+  /// No description provided for @okLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get okLabel;
+
+  /// No description provided for @cancelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancelLabel;
 
   /// No description provided for @progressLabel.
   ///

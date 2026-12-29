@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/router/app_routes.dart';
@@ -9,11 +10,11 @@ import '../../../../core/router/onboarding_navigation.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/lavender_button.dart';
+import '../../../../core/widgets/onboarding_progress_bar.dart';
 import '../../../../core/widgets/onboarding_scaffold.dart';
 import '../../../../core/widgets/otp_box_row.dart';
 import '../../../../core/widgets/terms_footer.dart';
 import '../../../../l10n/generated/app_localizations.dart';
-import '../../../../core/widgets/onboarding_progress_bar.dart';
 import '../../application/onboarding_notifier.dart';
 import '../../application/onboarding_state.dart';
 import '../../domain/onboarding_step.dart';
@@ -141,7 +142,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
               height: 244,
               child: Stack(
                 children: [
-                  // Figma `security_shield_checkmark 1` placeholder.
+                  // Figma `security_shield_checkmark 1`.
                   Positioned(
                     top: 0,
                     left: 0,
@@ -151,6 +152,14 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                         key: const Key('otp-shield-placeholder'),
                         width: 223,
                         height: 223,
+                        child: Center(
+                          child: SvgPicture.asset(
+                            'assets/svgs/36-otp-shield-gradient.svg',
+                            width: 140,
+                            height: 140,
+                            excludeFromSemantics: true,
+                          ),
+                        ),
                       ),
                     ),
                   ),
@@ -195,10 +204,12 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                                 ),
                               ),
                               const SizedBox(width: 7),
-                              const SizedBox(
-                                key: Key('otp-edit-number-icon'),
+                              SvgPicture.asset(
+                                'assets/svgs/17-edit-pencil.svg',
+                                key: const Key('otp-edit-number-icon'),
                                 width: 16,
                                 height: 17,
+                                excludeFromSemantics: true,
                               ),
                             ],
                           ),

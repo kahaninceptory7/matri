@@ -102,10 +102,10 @@ class _LabeledTextFieldState extends State<LabeledTextField> {
                     keyboardType: widget.keyboardType,
                     inputFormatters: widget.inputFormatters,
                     onChanged: widget.onChanged,
-                    style: AppTypography.fieldValue16,
+                    style: AppTypography.fieldValue14,
                     decoration: InputDecoration.collapsed(
                       hintText: widget.hint,
-                      hintStyle: AppTypography.fieldValue16.copyWith(
+                      hintStyle: AppTypography.fieldValue14.copyWith(
                         color: AppColors.placeholder,
                       ),
                     ),

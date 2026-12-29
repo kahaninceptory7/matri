@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matri/core/router/app_routes.dart';
 import 'package:matri/core/router/onboarding_route_observer.dart';
@@ -106,11 +107,28 @@ void main() {
     expect(find.text(l10n.otpTitle), findsOneWidget);
     expect(find.text(l10n.otpSubtitle('+91 1234567890')), findsOneWidget);
 
-    // Shield placeholder and edit icon have their Figma slots.
+    // Shield SVG and pencil icon sit in their Figma slots.
+    final SvgPicture shield = tester.widget<SvgPicture>(find.descendant(
+      of: find.byKey(const Key('otp-shield-placeholder')),
+      matching: find.byType(SvgPicture),
+    ));
+    expect((shield.bytesLoader as SvgAssetLoader).assetName,
+        'assets/svgs/36-otp-shield-gradient.svg');
     expect(
       tester.getSize(find.byKey(const Key('otp-shield-placeholder'))),
       const Size(223, 223),
     );
+    expect(
+      tester.getSize(find.descendant(
+        of: find.byKey(const Key('otp-shield-placeholder')),
+        matching: find.byType(SvgPicture),
+      )),
+      const Size(140, 140),
+    );
+    final SvgPicture pencil = tester.widget<SvgPicture>(
+        find.byKey(const Key('otp-edit-number-icon')));
+    expect((pencil.bytesLoader as SvgAssetLoader).assetName,
+        'assets/svgs/17-edit-pencil.svg');
     // Coordinates are Figma y minus the 44px status bar (SafeArea).
     expect(
       tester.getTopLeft(find.byKey(const Key('otp-shield-placeholder'))).dy,

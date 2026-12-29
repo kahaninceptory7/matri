@@ -96,13 +96,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get height => 'Height';
 
   @override
-  String get heightPlaceholder => '5ft 2in';
+  String get heightPlaceholder => 'ft  in';
 
   @override
   String get weight => 'Weight';
 
   @override
-  String get weightPlaceholder => '132.2 Ib';
+  String get weightPlaceholder => 'lb';
 
   @override
   String get location => 'Location';
@@ -150,13 +150,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get medicationHormonalOralInjections => 'Hormonal Oral / Injections';
 
   @override
-  String get periodPainTitle => 'When did your period and pain start and end?';
+  String get periodPainTitle => 'What are your periods usually like?';
 
   @override
-  String get periodDateLabel => 'Select Period Date';
+  String get periodDateLabel => 'When do you usually get your period?';
 
   @override
-  String get crampsDateLabel => 'Start Period Pain';
+  String get crampsDateLabel => 'When do you usually get cramps?';
 
   @override
   String get startDate => 'Start Date';
@@ -183,7 +183,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get levelSevere => 'Severe';
 
   @override
-  String get periodPainNote => 'Don`t worry if you`re not sure-this can be updated anytime.';
+  String get flowVeryLight => 'Very Light';
+
+  @override
+  String get flowLight => 'Light';
+
+  @override
+  String get flowMedium => 'Medium';
+
+  @override
+  String get flowHeavy => 'Heavy';
+
+  @override
+  String get flowVeryHeavy => 'Very Heavy';
+
+  @override
+  String get painVeryMild => 'Very Mild';
+
+  @override
+  String get painMild => 'Mild';
+
+  @override
+  String get painModerate => 'Moderate';
+
+  @override
+  String get painSevere => 'Severe';
+
+  @override
+  String get painVerySevere => 'Very Severe';
+
+  @override
+  String get periodPainNote => 'Don\'t worry if you\'re not sure - this can be updated anytime.';
 
   @override
   String get conditionsTitle => 'Have you been diagnosed with any of these conditions?';
@@ -208,6 +238,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backButtonLabel => 'Back';
+
+  @override
+  String get okLabel => 'OK';
+
+  @override
+  String get cancelLabel => 'Cancel';
 
   @override
   String progressLabel(int step, int total) {
